@@ -95,6 +95,14 @@
     profile.insertBefore(wrap.firstElementChild,profile.querySelector('.profile-reset-button')||null);
     renumberRewardRows();loadGiveaways();
   }
+  function showClaimSuccessPopup(rewards){
+    document.getElementById('tamaverseGiveawayClaimSuccess')?.remove();
+    const overlay=document.createElement('div');overlay.id='tamaverseGiveawayClaimSuccess';
+    overlay.style.cssText='position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(18,12,28,.68);backdrop-filter:blur(5px)';
+    const rewardMarkup=(Array.isArray(rewards)?rewards:[]).map(reward=>'<div class="card" style="padding:9px;text-align:left">'+escapeHtml(rewardLabel(reward))+'</div>').join('');
+    overlay.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="giveawayClaimSuccessTitle" class="card" style="width:min(100%,360px);max-height:80vh;overflow:auto;padding:22px;text-align:center;border:1px solid rgba(190,150,230,.45);box-shadow:0 18px 60px rgba(0,0,0,.3)"><div style="font-size:38px;margin-bottom:8px">🎉</div><h2 id="giveawayClaimSuccessTitle" style="margin:0 0 8px">Claim berhasil!</h2><p class="subtle" style="margin:0 0 14px">Semua hadiah giveaway sudah berhasil masuk ke inventory kamu.</p><div style="display:grid;gap:7px;margin-bottom:18px">'+rewardMarkup+'</div><button type="button" class="button full" data-giveaway-action="close-claim-success">mengerti</button></section>';
+    document.body.appendChild(overlay);
+  }
   function showAlreadyClaimedPopup(){
     if(document.getElementById('tamaverseGiveawayAlreadyClaimed'))return;
     const overlay=document.createElement('div');overlay.id='tamaverseGiveawayAlreadyClaimed';
@@ -145,7 +153,8 @@
     try{
       const result=await dbCall('tamaverse_claim_giveaway',{p_code:code});await refreshInventory();
       const panel=document.getElementById('tamaverseGiveawayClaim');
-      if(panel)panel.innerHTML='<div class="eyebrow">GIVEAWAY BERHASIL</div><h2>🎉 Semua hadiah diterima!</h2><div style="display:grid;gap:6px;margin-top:10px">'+(result.rewards||[]).map(reward=>'<div class="card" style="padding:8px">'+escapeHtml(rewardLabel(reward))+'</div>').join('')+'</div><p>Seluruh hadiah sudah masuk ke inventory kamu.</p>';
+      if(panel){const button=panel.querySelector('[data-giveaway-action="claim"]');if(button){button.disabled=true;button.textContent='Sudah diklaim';}}
+      showClaimSuccessPopup(result.rewards||[]);
     }catch(error){
       const message=String(error?.message||error||'');
       if(message.includes('GIVEAWAY_ALREADY_CLAIMED')){
@@ -188,6 +197,7 @@
     const button=event.target.closest('[data-giveaway-action]');if(!button)return;
     const action=button.dataset.giveawayAction;
     if(action==='close-already-claimed'){document.getElementById('tamaverseGiveawayAlreadyClaimed')?.remove();}
+    else if(action==='close-claim-success'){document.getElementById('tamaverseGiveawayClaimSuccess')?.remove();}
     else if(action==='add-reward'){
       const host=document.getElementById('giveawayRewardRows');if(!host)return;
       if(host.querySelectorAll('[data-reward-row]').length>=50){notify('Maksimal 50 hadiah dalam satu giveaway.');return;}
