@@ -80,9 +80,10 @@ begin
   if length(trim(coalesce(p_title,''))) < 3 or length(p_title) > 80
      or p_quota is null or p_quota < 1 or p_quota > 1000000
      or p_expires_at is null or p_expires_at <= now()
-     or jsonb_typeof(p_rewards) <> 'array'
-     or jsonb_array_length(p_rewards) < 1
-     or jsonb_array_length(p_rewards) > 50 then
+     or p_rewards is null
+     or jsonb_typeof(p_rewards) is distinct from 'array'
+     or (jsonb_typeof(p_rewards) = 'array' and
+         (jsonb_array_length(p_rewards) < 1 or jsonb_array_length(p_rewards) > 50)) then
     raise exception 'INVALID_GIVEAWAY_SETTINGS';
   end if;
 
@@ -99,8 +100,9 @@ begin
         raise exception 'INVALID_GIVEAWAY_REWARD';
       end if;
     elsif v_type = 'item' then
-      if v_key not in ('food','energy','snack','training','rename_card','rename_pet_card',
-                       'frame_legendary','frame_celestial')
+      if v_key is null
+         or v_key not in ('food','energy','snack','training','rename_card','rename_pet_card',
+                          'frame_legendary','frame_celestial')
          or (v_key in ('frame_legendary','frame_celestial') and v_quantity <> 1) then
         raise exception 'INVALID_GIVEAWAY_REWARD';
       end if;
