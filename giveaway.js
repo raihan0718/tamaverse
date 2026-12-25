@@ -112,11 +112,11 @@
   }
   function mountClaimPanel(code){
     if(!code||document.getElementById('tamaverseGiveawayClaim'))return;
-    const root=document.getElementById('mainContent');if(!root)return;
-    const panel=document.createElement('section');panel.id='tamaverseGiveawayClaim';panel.className='card';
-    panel.style.cssText='margin:12px 16px;padding:18px;border:1px solid rgba(170,130,210,.35)';
-    panel.innerHTML='<div class="eyebrow">TAMAVERSE · COMMUNITY GIFT</div><h2 style="margin:5px 0">🎁 Giveaway</h2><p class="subtle" id="tamaverseGiveawayDescription">Memeriksa hadiah...</p><div id="tamaverseGiveawayPreviewRewards" style="display:grid;gap:6px;margin:10px 0"></div><button class="button full" type="button" data-giveaway-action="claim" data-code="'+escapeHtml(code)+'" disabled>Memuat hadiah...</button><p class="subtle" id="tamaverseGiveawayClaimStatus" style="margin-top:8px"></p>';
-    root.prepend(panel);loadClaimPreview(code);
+    if(!document.body)return;
+    const panel=document.createElement('div');panel.id='tamaverseGiveawayClaim';
+    panel.style.cssText='position:fixed;inset:0;z-index:99997;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(18,12,28,.68);backdrop-filter:blur(5px)';
+    panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="tamaverseGiveawayTitle" class="card" style="width:min(100%,380px);max-height:82vh;overflow:auto;padding:20px;border:1px solid rgba(190,150,230,.45);box-shadow:0 18px 60px rgba(0,0,0,.3)"><div class="eyebrow">TAMAVERSE · COMMUNITY GIFT</div><h2 id="tamaverseGiveawayTitle" style="margin:5px 0">🎁 Giveaway</h2><p class="subtle" id="tamaverseGiveawayDescription">Memeriksa hadiah...</p><div id="tamaverseGiveawayPreviewRewards" style="display:grid;gap:7px;margin:12px 0"></div><button class="button full" type="button" data-giveaway-action="claim" data-code="'+escapeHtml(code)+'" disabled>Memuat hadiah...</button><p class="subtle" id="tamaverseGiveawayClaimStatus" style="margin-top:8px"></p></section>';
+    document.body.appendChild(panel);loadClaimPreview(code);
   }
   async function loadClaimPreview(code){
     const panel=document.getElementById('tamaverseGiveawayClaim');if(!panel)return;
@@ -152,8 +152,7 @@
     const status=document.getElementById('tamaverseGiveawayClaimStatus');button.disabled=true;button.textContent='Memproses semua hadiah...';
     try{
       const result=await dbCall('tamaverse_claim_giveaway',{p_code:code});await refreshInventory();
-      const panel=document.getElementById('tamaverseGiveawayClaim');
-      if(panel){const button=panel.querySelector('[data-giveaway-action="claim"]');if(button){button.disabled=true;button.textContent='Sudah diklaim';}}
+      document.getElementById('tamaverseGiveawayClaim')?.remove();
       showClaimSuccessPopup(result.rewards||[]);
     }catch(error){
       const message=String(error?.message||error||'');
