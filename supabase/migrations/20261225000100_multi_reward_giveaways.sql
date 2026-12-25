@@ -100,7 +100,8 @@ begin
       end if;
     elsif v_type = 'item' then
       if v_key not in ('food','energy','snack','training','rename_card','rename_pet_card',
-                       'frame_legendary','frame_celestial') then
+                       'frame_legendary','frame_celestial')
+         or (v_key in ('frame_legendary','frame_celestial') and v_quantity <> 1) then
         raise exception 'INVALID_GIVEAWAY_REWARD';
       end if;
     else
