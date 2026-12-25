@@ -125,7 +125,7 @@
       const row=await dbCall('tamaverse_get_giveaway',{p_code:code});
       desc.textContent=row.title+' · '+format(row.claimed_count)+'/'+format(row.quota)+' klaim';
       document.getElementById('tamaverseGiveawayPreviewRewards').innerHTML=(row.rewards||[]).map(reward=>'<div class="card" style="padding:8px">'+escapeHtml(rewardLabel(reward))+'</div>').join('');
-      if(row.already_claimed){button.textContent='Sudah pernah di-claim';button.disabled=true;showAlreadyClaimedPopup();return;}
+      if(row.already_claimed){panel.remove();return;}
       if(!row.is_active||row.expired||row.sold_out){button.textContent=row.sold_out?'Kuota giveaway habis':row.expired?'Giveaway kedaluwarsa':'Giveaway nonaktif';return;}
       button.disabled=false;button.textContent='Klaim Semua Hadiah';
     }catch(error){desc.textContent='Tidak dapat memuat hadiah. '+(error.message||'');button.textContent='Coba muat ulang';button.disabled=false;}
@@ -157,7 +157,7 @@
     }catch(error){
       const message=String(error?.message||error||'');
       if(message.includes('GIVEAWAY_ALREADY_CLAIMED')){
-        button.disabled=true;button.textContent='Sudah pernah di-claim';showAlreadyClaimedPopup();return;
+        document.getElementById('tamaverseGiveawayClaim')?.remove();return;
       }
       if(status)status.textContent=message||'Klaim gagal. Coba lagi.';
       button.disabled=false;button.textContent='Coba Klaim Lagi';
