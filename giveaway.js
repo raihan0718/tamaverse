@@ -75,8 +75,13 @@
     host.innerHTML='<p class="subtle">Memuat giveaway...</p>';
     try{
       const rows=await dbCall('tamaverse_list_giveaways');
-      if(!Array.isArray(rows)||!rows.length){host.innerHTML='<p class="subtle">Belum ada giveaway.</p>';return;}
-      host.innerHTML=rows.map(row=>{
+      const activeRows=(Array.isArray(rows)?rows:[]).filter(row=>
+        row.is_active===true &&
+        new Date(row.expires_at)>new Date() &&
+        Number(row.claimed_count||0)<Number(row.quota||0)
+      );
+      if(!activeRows.length){host.innerHTML='<p class="subtle">Belum ada giveaway aktif.</p>';return;}
+      host.innerHTML=activeRows.map(row=>{
         const url=getShareUrl(row.code),expired=new Date(row.expires_at).toLocaleString('id-ID');
         const status=!row.is_active?'Dibatalkan':new Date(row.expires_at)<=new Date()?'Kedaluwarsa':row.claimed_count>=row.quota?'Kuota habis':'Aktif';
         return `<article class="card" style="padding:12px">
