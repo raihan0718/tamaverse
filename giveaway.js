@@ -15,7 +15,7 @@
     return data;
   };
   const notify = message => typeof window.showToast==='function' ? window.showToast(message) : alert(message);
-  const getShareUrl = code => {const url=new URL(window.location.href);url.searchParams.set('giveaway',code);url.hash='';return url.toString();};
+  const getShareUrl = code => 'https://t.me/TamaverseGameBot?startapp=giveaway_'+encodeURIComponent(code);
   const rewardLabel = reward => reward.reward_type==='diamonds' ? format(reward.quantity ?? reward.diamonds)+' 💎' : format(reward.quantity ?? reward.item_quantity)+' × '+(itemNames[reward.item_key]||reward.item_key);
   const rewardsLabel = rewards => (Array.isArray(rewards)?rewards:[]).map(rewardLabel).join(' + ') || 'Hadiah belum tersedia';
   const expiryDefault = () => {const d=new Date(Date.now()+7*86400000);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16);};
@@ -190,7 +190,7 @@
   const observer=new MutationObserver(()=>mountAdminPanel());
   window.addEventListener('DOMContentLoaded',()=>{const root=document.getElementById('mainContent');if(root)observer.observe(root,{childList:true});mountAdminPanel();});
   window.addEventListener('load',async()=>{
-    const code=new URLSearchParams(window.location.search).get('giveaway');if(!code||!/^[a-f0-9]{64}$/i.test(code))return;
+    const params=new URLSearchParams(window.location.search);const startParam=window.Telegram?.WebApp?.initDataUnsafe?.start_param||'';const code=params.get('giveaway')||(startParam.startsWith('giveaway_')?startParam.slice('giveaway_'.length):'');if(!code||!/^[a-f0-9]{64}$/i.test(code))return;
     try{if(window.TAMAVERSE_AUTH_READY)await window.TAMAVERSE_AUTH_READY;mountClaimPanel(code.toLowerCase());}
     catch(_){mountClaimPanel(code.toLowerCase());const status=document.getElementById('tamaverseGiveawayClaimStatus');if(status)status.textContent='Login belum berhasil. Coba buka ulang link setelah akun terverifikasi.';}
   });
