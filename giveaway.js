@@ -190,7 +190,7 @@
   const observer=new MutationObserver(()=>mountAdminPanel());
   window.addEventListener('DOMContentLoaded',()=>{const root=document.getElementById('mainContent');if(root)observer.observe(root,{childList:true});mountAdminPanel();});
   window.addEventListener('load',async()=>{
-    const params=new URLSearchParams(window.location.search);const startParam=window.Telegram?.WebApp?.initDataUnsafe?.start_param||'';const code=params.get('giveaway')||(startParam.startsWith('giveaway_')?startParam.slice('giveaway_'.length):'');if(!code||!/^[a-f0-9]{64}$/i.test(code))return;
+    const params=new URLSearchParams(window.location.search);const startParam=window.Telegram?.WebApp?.initDataUnsafe?.start_param||params.get('tgWebAppStartParam')||'';const code=params.get('giveaway')||(startParam.startsWith('giveaway_')?startParam.slice('giveaway_'.length):'');if(!code||!/^[a-f0-9]{64}$/i.test(code))return;
     try{if(window.TAMAVERSE_AUTH_READY)await window.TAMAVERSE_AUTH_READY;mountClaimPanel(code.toLowerCase());}
     catch(_){mountClaimPanel(code.toLowerCase());const status=document.getElementById('tamaverseGiveawayClaimStatus');if(status)status.textContent='Login belum berhasil. Coba buka ulang link setelah akun terverifikasi.';}
   });
