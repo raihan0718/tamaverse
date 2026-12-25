@@ -63,8 +63,10 @@
     return rows.map(row=>{
       const type=row.querySelector('.giveaway-reward-type').value;
       const quantity=Number(row.querySelector('.giveaway-reward-quantity').value);
+      const itemKey=type==='item'?row.querySelector('.giveaway-item-key').value:null;
       if(!Number.isSafeInteger(quantity)||quantity<1||quantity>(type==='diamonds'?100000:10000))throw new Error('Jumlah hadiah tidak valid.');
-      return type==='diamonds'?{reward_type:'diamonds',quantity}:{reward_type:'item',item_key:row.querySelector('.giveaway-item-key').value,quantity};
+      if((itemKey==='frame_legendary'||itemKey==='frame_celestial')&&quantity!==1)throw new Error('Frame hanya bisa diberikan 1 per pemenang.');
+      return type==='diamonds'?{reward_type:'diamonds',quantity}:{reward_type:'item',item_key:itemKey,quantity};
     });
   }
 
@@ -140,10 +142,15 @@
   }
 
   document.addEventListener('change',event=>{
-    const row=event.target.closest?.('[data-reward-row]');
-    if(!row||!event.target.classList.contains('giveaway-reward-type'))return;
-    row.querySelector('[data-reward-item-fields]').hidden=event.target.value!=='item';
-    const quantity=row.querySelector('.giveaway-reward-quantity');quantity.max=event.target.value==='diamonds'?'100000':'10000';quantity.value=event.target.value==='diamonds'?'10':'1';
+    const row=event.target.closest?.('[data-reward-row]');if(!row)return;
+    const quantity=row.querySelector('.giveaway-reward-quantity');
+    if(event.target.classList.contains('giveaway-reward-type')){
+      const isItem=event.target.value==='item';row.querySelector('[data-reward-item-fields]').hidden=!isItem;
+      quantity.max=isItem?'10000':'100000';quantity.value=isItem?'1':'10';
+      if(isItem){const key=row.querySelector('.giveaway-item-key').value;const frame=key==='frame_legendary'||key==='frame_celestial';quantity.max=frame?'1':'10000';if(frame)quantity.value='1';}
+    }else if(event.target.classList.contains('giveaway-item-key')){
+      const key=event.target.value,frame=key==='frame_legendary'||key==='frame_celestial';quantity.max=frame?'1':'10000';if(frame)quantity.value='1';
+    }
   });
   document.addEventListener('submit',async event=>{
     if(event.target?.id!=='tamaverseGiveawayForm')return;
