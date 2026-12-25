@@ -95,6 +95,13 @@
     profile.insertBefore(wrap.firstElementChild,profile.querySelector('.profile-reset-button')||null);
     renumberRewardRows();loadGiveaways();
   }
+  function showAlreadyClaimedPopup(){
+    if(document.getElementById('tamaverseGiveawayAlreadyClaimed'))return;
+    const overlay=document.createElement('div');overlay.id='tamaverseGiveawayAlreadyClaimed';
+    overlay.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(18,12,28,.68);backdrop-filter:blur(5px)';
+    overlay.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="giveawayAlreadyTitle" class="card" style="width:min(100%,360px);padding:22px;text-align:center;border:1px solid rgba(190,150,230,.45);box-shadow:0 18px 60px rgba(0,0,0,.3)"><div style="font-size:34px;margin-bottom:8px">🎁</div><h2 id="giveawayAlreadyTitle" style="margin:0 0 8px">Sudah claim link ini</h2><p class="subtle" style="margin:0 0 18px">ID kamu sudah pernah mengambil hadiah dari giveaway ini. Satu ID hanya bisa claim satu kali.</p><button type="button" class="button full" data-giveaway-action="close-already-claimed">mengerti</button></section>';
+    document.body.appendChild(overlay);
+  }
   function mountClaimPanel(code){
     if(!code||document.getElementById('tamaverseGiveawayClaim'))return;
     const root=document.getElementById('mainContent');if(!root)return;
@@ -110,6 +117,7 @@
       const row=await dbCall('tamaverse_get_giveaway',{p_code:code});
       desc.textContent=row.title+' · '+format(row.claimed_count)+'/'+format(row.quota)+' klaim';
       document.getElementById('tamaverseGiveawayPreviewRewards').innerHTML=(row.rewards||[]).map(reward=>'<div class="card" style="padding:8px">'+escapeHtml(rewardLabel(reward))+'</div>').join('');
+      if(row.already_claimed){button.textContent='Sudah pernah di-claim';button.disabled=true;showAlreadyClaimedPopup();return;}
       if(!row.is_active||row.expired||row.sold_out){button.textContent=row.sold_out?'Kuota giveaway habis':row.expired?'Giveaway kedaluwarsa':'Giveaway nonaktif';return;}
       button.disabled=false;button.textContent='Klaim Semua Hadiah';
     }catch(error){desc.textContent='Tidak dapat memuat hadiah. '+(error.message||'');button.textContent='Coba muat ulang';button.disabled=false;}
@@ -138,7 +146,14 @@
       const result=await dbCall('tamaverse_claim_giveaway',{p_code:code});await refreshInventory();
       const panel=document.getElementById('tamaverseGiveawayClaim');
       if(panel)panel.innerHTML='<div class="eyebrow">GIVEAWAY BERHASIL</div><h2>🎉 Semua hadiah diterima!</h2><div style="display:grid;gap:6px;margin-top:10px">'+(result.rewards||[]).map(reward=>'<div class="card" style="padding:8px">'+escapeHtml(rewardLabel(reward))+'</div>').join('')+'</div><p>Seluruh hadiah sudah masuk ke inventory kamu.</p>';
-    }catch(error){if(status)status.textContent=error.message||'Klaim gagal. Coba lagi.';button.disabled=false;button.textContent='Coba Klaim Lagi';}
+    }catch(error){
+      const message=String(error?.message||error||'');
+      if(message.includes('GIVEAWAY_ALREADY_CLAIMED')){
+        button.disabled=true;button.textContent='Sudah pernah di-claim';showAlreadyClaimedPopup();return;
+      }
+      if(status)status.textContent=message||'Klaim gagal. Coba lagi.';
+      button.disabled=false;button.textContent='Coba Klaim Lagi';
+    }
   }
 
   document.addEventListener('change',event=>{
@@ -172,7 +187,8 @@
   document.addEventListener('click',async event=>{
     const button=event.target.closest('[data-giveaway-action]');if(!button)return;
     const action=button.dataset.giveawayAction;
-    if(action==='add-reward'){
+    if(action==='close-already-claimed'){document.getElementById('tamaverseGiveawayAlreadyClaimed')?.remove();}
+    else if(action==='add-reward'){
       const host=document.getElementById('giveawayRewardRows');if(!host)return;
       if(host.querySelectorAll('[data-reward-row]').length>=50){notify('Maksimal 50 hadiah dalam satu giveaway.');return;}
       host.insertAdjacentHTML('beforeend',rewardRowMarkup(host.querySelectorAll('[data-reward-row]').length));renumberRewardRows();
