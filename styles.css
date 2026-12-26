@@ -5551,7 +5551,7 @@ body.home-screen-mode .home-page .pet-shadow{top:52%!important;width:95px;height
 body.home-screen-mode .home-page .orbit{top:40%;opacity:.1}
 body.home-screen-mode .home-page .orbit-two{width:min(70vw,320px);top:40%;opacity:.08}
 body.home-screen-mode .home-page .pet-stage.frame-equipped-royal-sovereign::after{display:none!important;content:none!important}
-html body .page.home-page .pet-stage>.home-frame-aura{z-index:0!important;pointer-events:none!important}
+html body .page.home-page .pet-stage>.home-frame-aura[class*="aura-"]{z-index:0!important;pointer-events:none!important}
 html body .page.home-page .pet-stage>.companion-frame-art{z-index:2!important;pointer-events:none!important}
 html body .page.home-page .pet-stage>.stage-pet{z-index:6!important;top:42%!important;left:48.5%!important;width:38%!important;height:24.76%!important;max-width:38%!important;max-height:24.76%!important;overflow:visible!important}
 html body .page.home-page .pet-stage>.stage-pet>.stage-creature,
