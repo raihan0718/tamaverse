@@ -5509,19 +5509,20 @@ body.home-screen-mode .home-page .player-info>.pill{margin:0;padding:3px 7px;fon
 body.home-screen-mode .home-page .player-xp{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:3px 0 0;font-size:8px;line-height:1}
 body.home-screen-mode .home-page .player-xp>span{flex:0 0 auto}
 body.home-screen-mode .home-page .player-xp .progress-track{flex:1;width:auto;height:4px;margin:0}
-body.home-screen-mode .home-page .universe-heading{height:36px;min-height:0;margin:0 2px;gap:6px;align-items:center}
+body.home-screen-mode .home-page .universe-heading{height:32px;min-height:0;margin:-3px 2px 0;gap:6px;align-items:center;transform:translateY(-3px)}
 body.home-screen-mode .home-page .universe-heading .eyebrow{font-size:7px;letter-spacing:1.5px;line-height:1}
 body.home-screen-mode .home-page .universe-heading .page-title{font-size:16px;line-height:1.1;margin:3px 0 0}
-body.home-screen-mode .home-page .profile-shortcut{width:31px;height:31px;min-height:31px;flex:0 0 31px;border-radius:10px}
+body.home-screen-mode .home-page .player-card .profile-shortcut{width:29px;height:29px;min-height:29px;flex:0 0 29px;border-radius:10px;margin-left:auto}
+body.home-screen-mode .home-page .universe-heading .profile-shortcut{display:none!important}
 body.home-screen-mode .home-page .pet-stage{grid-row:3;min-height:0!important;height:auto!important;max-height:none!important;width:100%;margin:0!important;padding:10px!important;overflow:hidden!important;position:relative;border-radius:22px}
-body.home-screen-mode .home-page .stage-topline{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;min-height:20px;padding:0 5px;color:inherit;opacity:.9;font-size:8px;letter-spacing:1.35px;line-height:1}
+body.home-screen-mode .home-page .stage-topline{position:relative;z-index:9;display:flex;align-items:center;justify-content:space-between;min-height:20px;padding:6px 5px 0;color:inherit;opacity:.9;font-size:8px;letter-spacing:1.35px;line-height:1}
 body.home-screen-mode .home-page .stage-topline i{width:7px;height:7px;margin-right:5px}
 body.home-screen-mode .home-page .stage-topline b{padding:4px 7px;border:1px solid var(--home-border);border-radius:99px;background:var(--home-surface-soft);color:var(--home-ink);font-size:7px;letter-spacing:.6px}
-body.home-screen-mode .home-page .stage-caption{top:12%!important;gap:2px;opacity:.42;color:inherit}
+body.home-screen-mode .home-page .stage-caption{top:12%!important;z-index:8!important;gap:2px;opacity:.58;color:inherit}
 body.home-screen-mode .home-page .stage-caption .caption-kicker{font-size:6px;letter-spacing:1.8px}
 body.home-screen-mode .home-page .stage-caption b{font-size:9px;letter-spacing:1.5px}
 body.home-screen-mode .home-page .stage-caption .caption-line{width:24px;margin-top:2px;opacity:.5}
-body.home-screen-mode .home-page .companion-frame-art{top:39%!important;left:48.5%!important;width:auto!important;height:54%!important;max-width:88%!important;max-height:54%!important;object-fit:contain;transform:translate(-50%,-50%)!important}
+body.home-screen-mode .home-page .companion-frame-art{top:42%!important;left:48.5%!important;width:auto!important;height:54%!important;max-width:88%!important;max-height:54%!important;object-fit:contain;z-index:2!important;transform:translate(-50%,-50%)!important}
 /* Every companion stays within the frame's inner portrait window. */
 body.home-screen-mode .home-page .stage-pet{
   position:absolute!important;z-index:7!important;left:48.5%!important;top:42%!important;
@@ -5550,6 +5551,13 @@ body.home-screen-mode .home-page .pet-shadow{top:52%!important;width:95px;height
 body.home-screen-mode .home-page .orbit{top:40%;opacity:.1}
 body.home-screen-mode .home-page .orbit-two{width:min(70vw,320px);top:40%;opacity:.08}
 body.home-screen-mode .home-page .pet-stage.frame-equipped-royal-sovereign::after{display:none!important;content:none!important}
+html body .page.home-page .pet-stage>.home-frame-aura{z-index:0!important;pointer-events:none!important}
+html body .page.home-page .pet-stage>.companion-frame-art{z-index:2!important;pointer-events:none!important}
+html body .page.home-page .pet-stage>.stage-pet{z-index:6!important;top:42%!important;left:48.5%!important;width:38%!important;height:24.76%!important;max-width:38%!important;max-height:24.76%!important;overflow:visible!important}
+html body .page.home-page .pet-stage>.stage-pet>.stage-creature,
+html body .page.home-page .pet-stage>.stage-pet>.stage-creature-clean{z-index:1!important;overflow:visible!important}
+html body .page.home-page .pet-stage>.stage-pet img.stage-pet-image{width:84%!important;height:84%!important;max-width:84%!important;max-height:84%!important;object-fit:contain!important}
+html body .page.home-page .pet-stage>.stage-pet.pet-species-sovereign-nexora #nexora-animation-canvas{position:absolute!important;left:50%!important;top:50%!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;transform:translate(-50%,-50%)!important;object-fit:contain!important;image-rendering:pixelated!important;pointer-events:none!important;background:transparent!important}
 body.home-screen-mode .home-page .companion-panel{position:absolute!important;z-index:8;left:9px!important;right:9px!important;bottom:9px!important;width:auto!important;max-width:none!important;margin:0!important;padding:9px 10px!important;border:1px solid var(--home-border)!important;border-radius:16px!important;box-sizing:border-box;background:var(--home-surface)!important;box-shadow:0 7px 22px #160d201f;backdrop-filter:blur(10px)}
 body.home-screen-mode .home-page .companion-meta{display:flex;justify-content:flex-start;align-items:center;gap:6px;margin:0 0 6px}
 body.home-screen-mode .home-page .companion-meta h2{font-size:15px;line-height:1.1;margin:0}
@@ -5570,7 +5578,7 @@ body.home-screen-mode .home-page .status-track{height:3px;margin-top:4px}
 body.home-screen-mode .home-page .status-level{display:none}
 body.home-screen-mode .home-page .compact-care-label{margin:7px 0 4px;font-size:7px;line-height:1;letter-spacing:1.15px}
 body.home-screen-mode .home-page .compact-care{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-body.home-screen-mode .home-page .care-action{min-width:0;min-height:38px;height:38px;padding:4px 2px;border:1px solid var(--home-border);border-radius:9px;background:var(--home-surface-soft);gap:2px;box-shadow:none}
+body.home-screen-mode .home-page .care-action{min-width:0;min-height:34px;height:34px;padding:3px 2px;border:1px solid var(--home-border);border-radius:9px;background:var(--home-surface-soft);gap:2px;box-shadow:none}
 body.home-screen-mode .home-page .care-action .care-icon{font-size:13px;line-height:1}
 body.home-screen-mode .home-page .care-action b{font-size:7px;line-height:1;white-space:nowrap}
 body.home-screen-mode .home-quick-menu{top:42%;left:0}
