@@ -5325,3 +5325,119 @@ body[data-theme="dark"] .home-page .diamond-event-tile .reward-art{background:#5
 @media(prefers-reduced-motion:reduce){
   .home-page .care-action,.home-page .home-feature-tile{transition:none}
 }
+
+
+/* HOME SINGLE-SCREEN MODE — secondary destinations live in the Activities popup */
+body.home-screen-mode{
+  height:100dvh;min-height:0;overflow:hidden;overflow-x:hidden;
+  overscroll-behavior:none;padding-bottom:0;
+}
+body.home-screen-mode .app-shell{
+  height:100dvh;min-height:0;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+body.home-screen-mode #mainContent{
+  height:calc(100dvh - 138px - env(safe-area-inset-bottom));
+  min-height:0;flex:1 1 auto;overflow:hidden;
+}
+body.home-screen-mode .home-page{
+  height:100%;min-height:0;max-height:100%;
+  display:flex;flex-direction:column;gap:0;
+  overflow:hidden;padding:8px 12px 7px;
+}
+body.home-screen-mode .home-page .player-card{
+  flex:0 0 auto;margin:0 0 5px;padding:7px 10px;min-height:48px;border-radius:15px;
+}
+body.home-screen-mode .home-page .player-avatar{width:36px;height:36px;flex-basis:36px;border-radius:12px;font-size:20px}
+body.home-screen-mode .home-page .player-name{font-size:12px}
+body.home-screen-mode .home-page .player-info>.pill{padding:3px 7px;font-size:8px}
+body.home-screen-mode .home-page .player-xp{margin-top:2px;font-size:8px}
+body.home-screen-mode .home-page .universe-heading{
+  flex:0 0 auto;margin:0 2px 5px;min-height:30px;
+}
+body.home-screen-mode .home-page .universe-heading .eyebrow{font-size:7px;letter-spacing:1.4px}
+body.home-screen-mode .home-page .universe-heading .page-title{font-size:15px;margin:1px 0}
+body.home-screen-mode .home-page .profile-shortcut{width:30px;height:30px;flex-basis:30px;border-radius:10px}
+body.home-screen-mode .home-page .pet-stage{
+  flex:1 1 auto;min-height:0!important;height:auto!important;
+  margin:0 0 6px;padding:10px 9px 8px;border-radius:21px;
+  overflow:hidden;display:block;
+}
+body.home-screen-mode .home-page .stage-topline{font-size:7px;letter-spacing:1.2px}
+body.home-screen-mode .home-page .stage-topline b{font-size:7px;padding:4px 6px}
+body.home-screen-mode .home-page .stage-caption{top:9%;gap:2px}
+body.home-screen-mode .home-page .stage-caption .caption-kicker{font-size:6px;letter-spacing:2px}
+body.home-screen-mode .home-page .stage-caption b{font-size:10px;letter-spacing:2px}
+body.home-screen-mode .home-page .companion-frame-art{
+  width:auto;height:74%;max-width:88%;max-height:74%;
+  object-fit:contain;top:39%;transform:translate(-50%,-50%);
+}
+body.home-screen-mode .home-page .stage-pet{top:34%;font-size:clamp(76px,23vw,130px)}
+body.home-screen-mode .home-page .pet-shadow{top:49%}
+body.home-screen-mode .home-page .companion-panel{
+  left:7px;right:7px;bottom:7px;padding:9px;border-radius:15px;
+  backdrop-filter:blur(8px);
+}
+body.home-screen-mode .home-page .companion-meta{gap:5px;margin-bottom:5px}
+body.home-screen-mode .home-page .companion-meta h2{font-size:14px}
+body.home-screen-mode .home-page .companion-meta .pill{padding:3px 6px;font-size:8px}
+body.home-screen-mode .home-page .exclusive-label{padding:4px 6px;font-size:6px}
+body.home-screen-mode .home-page .companion-xp{font-size:8px;margin:0 0 4px}
+body.home-screen-mode .home-page .companion-panel>.progress-track{height:5px}
+body.home-screen-mode .home-page .companion-tools{margin-top:7px}
+body.home-screen-mode .home-page .compact-needs{gap:4px}
+body.home-screen-mode .home-page .status-meter{padding:5px 4px;border-radius:8px}
+body.home-screen-mode .home-page .status-meter-top{gap:2px}
+body.home-screen-mode .home-page .status-icon{font-size:9px}
+body.home-screen-mode .home-page .status-name{font-size:7px}
+body.home-screen-mode .home-page .status-meter b{font-size:7px}
+body.home-screen-mode .home-page .status-meter b small{font-size:6px}
+body.home-screen-mode .home-page .status-track{height:3px;margin-top:4px}
+body.home-screen-mode .home-page .status-level{display:none}
+body.home-screen-mode .home-page .compact-care-label{margin:6px 0 4px;font-size:7px;letter-spacing:1.2px}
+body.home-screen-mode .home-page .compact-care{gap:4px}
+body.home-screen-mode .home-page .care-action{min-height:39px;padding:4px 2px;border-radius:9px;gap:2px}
+body.home-screen-mode .home-page .care-action .care-icon{font-size:12px}
+body.home-screen-mode .home-page .care-action b{font-size:7px}
+.home-tools-launcher{
+  flex:0 0 auto;width:100%;min-height:38px;display:grid;
+  grid-template-columns:28px 1fr auto 14px;align-items:center;gap:7px;
+  padding:5px 10px;border:1px solid #eaddec;border-radius:13px;
+  background:#fffdfd;color:#493653;text-align:left;
+}
+.home-tools-launcher>span{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#f4eafa;color:#a66bc4}
+.home-tools-launcher b{font-size:9px;letter-spacing:.7px}
+.home-tools-launcher small{font-size:8px;color:#88798d}
+.home-tools-launcher i{font-style:normal;font-size:16px;color:#a66bc4}
+body[data-theme="dark"] .home-tools-launcher{background:#302438;border-color:#ffffff20;color:#fff5fc}
+body[data-theme="dark"] .home-tools-launcher>span{background:#493552;color:#d7b5ef}
+body[data-theme="dark"] .home-tools-launcher small{color:#c3b0c8}
+.home-utilities-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.home-utility-option{
+  min-width:0;min-height:78px;display:grid;grid-template-columns:34px 1fr;
+  grid-template-rows:auto auto;align-content:center;align-items:center;gap:3px 8px;
+  padding:10px;border:1px solid var(--line);border-radius:14px;
+  background:var(--panel);color:var(--text);text-align:left;
+}
+.home-utility-option>span{grid-row:1/3;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--panel2);font-size:20px}
+.home-utility-option b{font-size:11px;line-height:1.2}
+.home-utility-option small{font-size:8px;color:var(--muted)}
+.home-utility-option.diamond-event-tile{border-color:#d8bd76;background:linear-gradient(130deg,#fff7e5,var(--panel))}
+body[data-theme="dark"] .home-utility-option.diamond-event-tile{border-color:#806a46;background:linear-gradient(130deg,#493b2b,var(--panel))}
+@media(max-height:700px){
+ body.home-screen-mode .home-page{padding-top:5px;padding-bottom:4px}
+ body.home-screen-mode .home-page .player-card{min-height:42px}
+ body.home-screen-mode .home-page .pet-stage{margin-bottom:4px}
+ body.home-screen-mode .home-page .companion-panel{padding:7px}
+ body.home-screen-mode .home-page .companion-tools{margin-top:5px}
+ body.home-screen-mode .home-page .care-action{min-height:34px}
+ .home-tools-launcher{min-height:34px}
+}
+@media(max-width:360px){
+ body.home-screen-mode .home-page{padding-left:8px;padding-right:8px}
+ body.home-screen-mode .home-page .status-name{font-size:6px}
+ body.home-screen-mode .home-page .status-meter{padding:4px 3px}
+ .home-tools-launcher{grid-template-columns:25px 1fr auto 12px;gap:4px;padding:4px 7px}
+ .home-tools-launcher b{font-size:8px}
+ .home-tools-launcher small{font-size:7px}
+}
