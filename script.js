@@ -1574,7 +1574,9 @@ function homePage(){
       <div class="stage-caption"><span class="caption-kicker">A LITTLE FRIEND FROM</span><b>THE TAMAVERSE</b><span class="caption-line"></span></div>
       <span class="home-frame-aura aura-${state.equippedFrame}" aria-hidden="true"></span><div class="home-frame-ornaments aura-${state.equippedFrame}" aria-hidden="true"><i class="aura-ornament aura-ornament-top">✦ · ✧ · ✦</i><i class="aura-ornament aura-ornament-bottom">✧ · ✦ · ✧</i></div><img class="companion-frame-art" src="${accessoryFrameById(state.equippedFrame).src}" alt="" aria-hidden="true">
       <div class="pet-shadow"></div><div class="stage-pet pet-species-${s.id}" style="" aria-hidden="true">${s.id==='sovereign-nexora'?'<canvas id="nexora-animation-canvas" width="800" height="560" aria-label="Nexora animated companion"></canvas>':`<span class="${cleanStagePet?'stage-creature stage-creature-clean':`creature stage-creature element-${s.element.toLowerCase()}`}">${petImage(s.id, 'stage-pet-image')}</span>`}<span class="pet-heart">♥</span></div>
-      <div class="companion-panel">
+
+    </section>
+    <div class="companion-panel">
         <div class="companion-meta">
           <h2>${esc(p.name)}</h2>
           <span class="pill">LV. ${p.level}</span>${s.exclusive?'<span class="exclusive-label">FOUNDER EXCLUSIVE</span>':''}
@@ -1595,7 +1597,7 @@ function homePage(){
           </div>
         </div>
       </div>
-    </section>
+
     <div class="home-quick-menu" aria-label="Quick activities">
       <button class="home-quick-toggle" data-action="home-menu-toggle" aria-label="Tampilkan menu aktivitas" aria-expanded="false"><span>✦</span></button>
       <div class="home-quick-items">
