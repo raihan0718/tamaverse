@@ -5522,8 +5522,30 @@ body.home-screen-mode .home-page .stage-caption .caption-kicker{font-size:6px;le
 body.home-screen-mode .home-page .stage-caption b{font-size:9px;letter-spacing:1.5px}
 body.home-screen-mode .home-page .stage-caption .caption-line{width:24px;margin-top:2px;opacity:.5}
 body.home-screen-mode .home-page .companion-frame-art{top:39%!important;left:48.5%!important;width:auto!important;height:54%!important;max-width:88%!important;max-height:54%!important;object-fit:contain;transform:translate(-50%,-50%)!important}
-body.home-screen-mode .home-page .stage-pet{top:42%!important;left:49.5%!important;font-size:clamp(68px,20vw,108px)!important;transform:translate(-50%,-50%)!important}
-body.home-screen-mode .home-page .stage-pet #nexora-animation-canvas{top:42%!important;width:140%!important;max-width:none!important}
+/* Every companion stays within the frame's inner portrait window. */
+body.home-screen-mode .home-page .stage-pet{
+  position:absolute!important;z-index:7!important;left:48.5%!important;top:42%!important;
+  width:min(42%,210px)!important;height:34%!important;max-width:42%!important;max-height:34%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:visible!important;font-size:clamp(68px,20vw,108px)!important;
+  line-height:1!important;transform:translate(-50%,-50%)!important;
+}
+body.home-screen-mode .home-page .stage-pet>.stage-creature,
+body.home-screen-mode .home-page .stage-pet>.stage-creature-clean{
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+body.home-screen-mode .home-page .stage-pet .stage-pet-image,
+body.home-screen-mode .home-page .stage-pet .pet-image{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+  object-position:center!important;flex:0 1 100%!important;
+}
+body.home-screen-mode .home-page .stage-pet #nexora-animation-canvas{
+  position:absolute!important;left:50%!important;top:50%!important;
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;transform:translate(-50%,-50%)!important;
+}
 body.home-screen-mode .home-page .pet-shadow{top:52%!important;width:95px;height:12px;opacity:.2}
 body.home-screen-mode .home-page .orbit{top:40%;opacity:.1}
 body.home-screen-mode .home-page .orbit-two{width:min(70vw,320px);top:40%;opacity:.08}
