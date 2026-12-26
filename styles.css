@@ -5500,7 +5500,7 @@ body.home-screen-mode{height:100dvh;min-height:0;overflow:hidden;overscroll-beha
 body.home-screen-mode .app-shell{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 body.home-screen-mode .topbar{height:66px;min-height:66px;flex:0 0 66px}
 body.home-screen-mode #mainContent{height:calc(100dvh - 66px - 72px - env(safe-area-inset-bottom));min-height:0;max-height:calc(100dvh - 66px - 72px - env(safe-area-inset-bottom));flex:0 0 auto;overflow:hidden;padding:0;margin:0}
-body.home-screen-mode .home-page{position:relative;height:100%;min-height:0;max-height:100%;display:grid;grid-template-rows:52px 42px minmax(0,1fr);gap:5px;overflow:hidden;padding:6px 9px 5px;margin:0;animation:none}
+body.home-screen-mode .home-page{position:relative;height:100%;min-height:0;max-height:100%;display:grid;grid-template-rows:52px 34px minmax(0,1fr) auto;gap:5px;overflow:hidden;padding:6px 9px 5px;margin:0;animation:none}
 body.home-screen-mode .home-page .player-card{width:100%;height:52px;min-height:0;max-height:52px;margin:0;padding:5px 10px;display:flex;align-items:center;gap:9px;border-radius:15px;overflow:hidden}
 body.home-screen-mode .home-page .player-avatar{width:36px;height:36px;flex:0 0 36px;border-radius:11px;font-size:19px}
 body.home-screen-mode .home-page .player-info{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:center;justify-content:start;column-gap:7px;min-width:0}
@@ -5513,7 +5513,7 @@ body.home-screen-mode .home-page .player-card .profile-shortcut{width:28px;heigh
 body.home-screen-mode .home-page .universe-heading{height:42px;min-height:0;margin:0 2px;padding:0;gap:5px;align-items:center;transform:none}
 body.home-screen-mode .home-page .universe-heading .eyebrow{font-size:7px;letter-spacing:1.5px;line-height:1}
 body.home-screen-mode .home-page .universe-heading .page-title{font-size:16px;line-height:1.1;margin:4px 0 0}
-body.home-screen-mode .home-page .pet-stage{grid-row:3;min-height:0;height:auto;max-height:none;width:100%;margin:0;padding:10px;overflow:hidden;position:relative;border-radius:22px}
+body.home-screen-mode .home-page .pet-stage{grid-row:3;min-height:0;height:100%;max-height:none;width:100%;margin:0;padding:10px;overflow:hidden;position:relative;border-radius:22px}
 body.home-screen-mode .home-page .stage-topline{position:relative;z-index:9;display:flex;align-items:center;justify-content:space-between;min-height:20px;padding:5px 5px 0;color:inherit;opacity:.92;font-size:8px;letter-spacing:1.3px;line-height:1}
 body.home-screen-mode .home-page .stage-topline i{width:7px;height:7px;margin-right:5px}
 body.home-screen-mode .home-page .stage-topline b{padding:4px 7px;border:1px solid var(--home-border);border-radius:99px;background:var(--home-surface-soft);color:var(--home-ink);font-size:7px;letter-spacing:.5px}
@@ -5521,11 +5521,11 @@ body.home-screen-mode .home-page .stage-caption{top:12%;z-index:8;gap:2px;opacit
 body.home-screen-mode .home-page .stage-caption .caption-kicker{font-size:6px;letter-spacing:1.7px}
 body.home-screen-mode .home-page .stage-caption b{font-size:9px;letter-spacing:1.4px}
 body.home-screen-mode .home-page .stage-caption .caption-line{width:22px;margin-top:2px;opacity:.5}
-body.home-screen-mode .home-page .companion-frame-art{top:42%;left:48.5%;width:auto;height:54%;max-width:88%;max-height:54%;object-fit:contain;z-index:2;transform:translate(-50%,-50%);pointer-events:none}
+body.home-screen-mode .home-page .companion-frame-art{top:51%;left:48.5%;width:auto;height:74%;max-width:92%;max-height:74%;object-fit:contain;z-index:2;transform:translate(-50%,-50%);pointer-events:none}
 body.home-screen-mode .home-page .pet-stage>.home-frame-aura{z-index:0;pointer-events:none}
 body.home-screen-mode .home-page .pet-stage>.home-frame-ornaments{z-index:3;pointer-events:none}
 body.home-screen-mode .home-page .pet-stage>.companion-frame-art{z-index:2;pointer-events:none}
-body.home-screen-mode .home-page .pet-stage>.stage-pet{position:absolute;z-index:6;top:23%;left:48.5%;width:30%;height:19.5%;max-width:30%;max-height:19.5%;overflow:hidden;transform:translate(-50%,-50%)}
+body.home-screen-mode .home-page .pet-stage>.stage-pet{position:absolute;z-index:6;top:43%;left:48.5%;width:34%;height:25%;max-width:34%;max-height:25%;overflow:hidden;transform:translate(-50%,-50%)}
 body.home-screen-mode .home-page .pet-stage>.stage-pet>.stage-creature,
 body.home-screen-mode .home-page .pet-stage>.stage-pet>.stage-creature-clean{display:flex;align-items:center;justify-content:center;width:100%;height:100%;max-width:100%;max-height:100%;overflow:hidden}
 body.home-screen-mode .home-page .pet-stage>.stage-pet img.stage-pet-image{display:block;width:76%;height:76%;max-width:76%;max-height:76%;object-fit:contain;object-position:center}
@@ -5534,9 +5534,9 @@ body.home-screen-mode .home-page .pet-shadow{top:38%;width:70px;height:8px;opaci
 body.home-screen-mode .home-page .orbit{top:34%;opacity:.08}
 body.home-screen-mode .home-page .orbit-two{width:min(65vw,270px);top:34%;opacity:.06}
 body.home-screen-mode .home-page .pet-stage.frame-equipped-royal-sovereign::after{display:none;content:none}
-body.home-screen-mode .home-page .companion-panel{position:absolute;z-index:8;left:7%;right:7%;bottom:21px;width:auto;max-width:none;margin:0;padding:5px 6px;border:1px solid var(--home-border);border-radius:12px;box-sizing:border-box;background:var(--home-surface);box-shadow:0 5px 14px #160d2018;backdrop-filter:blur(8px)}
+body.home-screen-mode .home-page .companion-panel{position:relative;grid-row:4;z-index:4;left:auto;right:auto;bottom:auto;width:100%;max-width:none;min-height:0;margin:0;padding:7px 8px;border:1px solid var(--home-border);border-radius:14px;box-sizing:border-box;background:var(--home-surface);box-shadow:0 5px 14px #160d2018;backdrop-filter:blur(8px)}
 body.home-screen-mode .home-page .companion-meta{display:flex;justify-content:flex-start;align-items:center;gap:3px;margin:0 0 3px}
-body.home-screen-mode .home-page .companion-meta h2{font-size:10px;line-height:1;margin:0}
+body.home-screen-mode .home-page .companion-meta h2{font-size:11px;line-height:1;margin:0}
 body.home-screen-mode .home-page .companion-meta .pill{padding:2px 4px;font-size:6px}
 body.home-screen-mode .home-page .exclusive-label{margin-left:auto;padding:2px 4px;font-size:5px;letter-spacing:0;white-space:nowrap}
 body.home-screen-mode .home-page .companion-xp{display:flex;justify-content:space-between;align-items:center;font-size:6px;line-height:1;margin:0 0 2px}
@@ -5547,16 +5547,16 @@ body.home-screen-mode .home-page .compact-needs{display:grid;grid-template-colum
 body.home-screen-mode .home-page .status-meter{min-width:0;padding:2px;border:1px solid var(--home-border);border-radius:6px;background:var(--home-surface-soft)}
 body.home-screen-mode .home-page .status-meter-top{display:flex;align-items:center;gap:1px;flex-wrap:nowrap;min-width:0}
 body.home-screen-mode .home-page .status-icon{font-size:7px;line-height:1}
-body.home-screen-mode .home-page .status-name{font-size:5px;line-height:1;white-space:nowrap}
-body.home-screen-mode .home-page .status-meter b{margin-left:auto;font-size:5px;line-height:1;white-space:nowrap}
+body.home-screen-mode .home-page .status-name{font-size:7px;line-height:1;white-space:nowrap}
+body.home-screen-mode .home-page .status-meter b{margin-left:auto;font-size:7px;line-height:1;white-space:nowrap}
 body.home-screen-mode .home-page .status-meter b small{font-size:4px}
 body.home-screen-mode .home-page .status-track{height:1.5px;margin-top:1px}
 body.home-screen-mode .home-page .status-level{display:none}
-body.home-screen-mode .home-page .compact-care-label{margin:3px 0 2px;font-size:5px;line-height:1;letter-spacing:.8px}
+body.home-screen-mode .home-page .compact-care-label{margin:5px 0 3px;font-size:7px;line-height:1;letter-spacing:.8px}
 body.home-screen-mode .home-page .compact-care{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
-body.home-screen-mode .home-page .care-action{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:22px;height:22px;padding:1px;border:1px solid var(--home-border);border-radius:5px;background:var(--home-surface-soft);gap:0;box-shadow:none}
-body.home-screen-mode .home-page .care-action .care-icon{font-size:8px;line-height:1}
-body.home-screen-mode .home-page .care-action b{font-size:5px;line-height:1;white-space:nowrap}
+body.home-screen-mode .home-page .care-action{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:29px;height:29px;padding:2px;border:1px solid var(--home-border);border-radius:7px;background:var(--home-surface-soft);gap:1px;box-shadow:none}
+body.home-screen-mode .home-page .care-action .care-icon{font-size:10px;line-height:1}
+body.home-screen-mode .home-page .care-action b{font-size:7px;line-height:1;white-space:nowrap}
 body.home-screen-mode .home-quick-menu{top:42%;left:0}
 body.home-screen-mode .home-quick-toggle{width:31px;height:37px}
 body.home-screen-mode .home-quick-items{gap:4px}
@@ -5564,13 +5564,13 @@ body.home-screen-mode .home-quick-item{min-height:30px;padding:4px 8px}
 body.home-screen-mode .home-quick-item span{font-size:12px}
 body.home-screen-mode .home-quick-item b{font-size:8px}
 @media(max-height:700px){
- body.home-screen-mode .home-page{grid-template-rows:49px 38px minmax(0,1fr);gap:4px;padding-top:4px;padding-bottom:3px}
+ body.home-screen-mode .home-page{grid-template-rows:49px 32px minmax(0,1fr) auto;gap:4px;padding-top:4px;padding-bottom:3px}
  body.home-screen-mode .home-page .player-card{height:49px;max-height:49px}
  body.home-screen-mode .home-page .universe-heading{height:38px}
- body.home-screen-mode .home-page .companion-panel{bottom:18px;padding:4px 5px}
+ body.home-screen-mode .home-page .companion-panel{padding:6px 7px}
  body.home-screen-mode .home-page .companion-tools{margin-top:2px}
  body.home-screen-mode .home-page .compact-care-label{margin:2px 0 1px}
- body.home-screen-mode .home-page .care-action{height:20px;min-height:20px}
+ body.home-screen-mode .home-page .care-action{height:26px;min-height:26px}
 }
 @media(max-width:380px){
  body.home-screen-mode .home-page{padding-left:6px;padding-right:6px}
