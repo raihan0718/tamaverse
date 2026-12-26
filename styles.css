@@ -5566,7 +5566,7 @@ body.home-screen-mode .home-quick-item b{font-size:8px}
 @media(max-height:700px){
  body.home-screen-mode .home-page{grid-template-rows:49px 32px minmax(0,1fr) auto;gap:4px;padding-top:4px;padding-bottom:3px}
  body.home-screen-mode .home-page .player-card{height:49px;max-height:49px}
- body.home-screen-mode .home-page .universe-heading{height:38px}
+ body.home-screen-mode .home-page .universe-heading{height:32px}
  body.home-screen-mode .home-page .companion-panel{padding:6px 7px}
  body.home-screen-mode .home-page .companion-tools{margin-top:2px}
  body.home-screen-mode .home-page .compact-care-label{margin:2px 0 1px}
@@ -5576,6 +5576,6 @@ body.home-screen-mode .home-quick-item b{font-size:8px}
  body.home-screen-mode .home-page{padding-left:6px;padding-right:6px}
  body.home-screen-mode .home-page .player-name{max-width:115px}
  body.home-screen-mode .home-page .status-meter{padding:2px 1px}
- body.home-screen-mode .home-page .status-name,body.home-screen-mode .home-page .status-meter b{font-size:4.8px}
+ body.home-screen-mode .home-page .status-name,body.home-screen-mode .home-page .status-meter b{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){body.home-screen-mode .home-page *{animation:none;transition:none}}
