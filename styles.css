@@ -5553,12 +5553,34 @@ body.home-screen-mode .home-page .orbit-two{width:min(70vw,320px);top:40%;opacit
 body.home-screen-mode .home-page .pet-stage.frame-equipped-royal-sovereign::after{display:none!important;content:none!important}
 html body .page.home-page .pet-stage>.home-frame-aura[class*="aura-"]{z-index:0!important;pointer-events:none!important}
 html body .page.home-page .pet-stage>.companion-frame-art{z-index:2!important;pointer-events:none!important}
-html body .page.home-page .pet-stage>.stage-pet{z-index:6!important;top:42%!important;left:48.5%!important;width:38%!important;height:24.76%!important;max-width:38%!important;max-height:24.76%!important;overflow:visible!important}
+html body .page.home-page .pet-stage>.stage-pet{z-index:6!important;top:35%!important;left:48.5%!important;width:38%!important;height:24.76%!important;max-width:38%!important;max-height:24.76%!important;overflow:visible!important}
 html body .page.home-page .pet-stage>.stage-pet>.stage-creature,
 html body .page.home-page .pet-stage>.stage-pet>.stage-creature-clean{z-index:1!important;overflow:visible!important}
 html body .page.home-page .pet-stage>.stage-pet img.stage-pet-image{width:84%!important;height:84%!important;max-width:84%!important;max-height:84%!important;object-fit:contain!important}
 html body .page.home-page .pet-stage>.stage-pet.pet-species-sovereign-nexora #nexora-animation-canvas{position:absolute!important;left:50%!important;top:50%!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;transform:translate(-50%,-50%)!important;object-fit:contain!important;image-rendering:pixelated!important;pointer-events:none!important;background:transparent!important}
-body.home-screen-mode .home-page .companion-panel{position:absolute!important;z-index:8;left:9px!important;right:9px!important;bottom:9px!important;width:auto!important;max-width:none!important;margin:0!important;padding:9px 10px!important;border:1px solid var(--home-border)!important;border-radius:16px!important;box-sizing:border-box;background:var(--home-surface)!important;box-shadow:0 7px 22px #160d201f;backdrop-filter:blur(10px)}
+body.home-screen-mode .home-page .companion-panel{position:absolute!important;z-index:8;left:9px!important;right:9px!important;bottom:9px!important;width:auto!important;max-width:none!important;margin:0!important;padding:6px 7px!important;border:1px solid var(--home-border)!important;border-radius:14px!important;box-sizing:border-box;background:var(--home-surface)!important;box-shadow:0 7px 22px #160d201f;backdrop-filter:blur(10px)}
+/* Compact companion information in place: preserve the panel's anchor and footprint. */
+body.home-screen-mode .home-page .companion-meta{gap:4px!important;margin:0 0 4px!important}
+body.home-screen-mode .home-page .companion-meta h2{font-size:12px!important;line-height:1!important}
+body.home-screen-mode .home-page .companion-meta .pill{padding:2px 5px!important;font-size:7px!important}
+body.home-screen-mode .home-page .exclusive-label{padding:3px 5px!important;font-size:6px!important;letter-spacing:0!important}
+body.home-screen-mode .home-page .companion-xp{font-size:7px!important;margin:0 0 3px!important;line-height:1!important}
+body.home-screen-mode .home-page .companion-xp b{font-size:7px!important}
+body.home-screen-mode .home-page .companion-panel>.progress-track{height:3px!important}
+body.home-screen-mode .home-page .companion-tools{margin-top:4px!important}
+body.home-screen-mode .home-page .compact-needs{gap:3px!important}
+body.home-screen-mode .home-page .status-meter{padding:3px 3px!important;border-radius:7px!important}
+body.home-screen-mode .home-page .status-meter-top{gap:2px!important}
+body.home-screen-mode .home-page .status-icon{font-size:8px!important}
+body.home-screen-mode .home-page .status-name{font-size:6px!important}
+body.home-screen-mode .home-page .status-meter b{font-size:6px!important}
+body.home-screen-mode .home-page .status-meter b small{font-size:5px!important}
+body.home-screen-mode .home-page .status-track{height:2px!important;margin-top:2px!important}
+body.home-screen-mode .home-page .compact-care-label{margin:4px 0 2px!important;font-size:6px!important;letter-spacing:1px!important}
+body.home-screen-mode .home-page .compact-care{gap:3px!important}
+body.home-screen-mode .home-page .care-action{height:27px!important;min-height:27px!important;padding:2px 1px!important;border-radius:7px!important;gap:1px!important}
+body.home-screen-mode .home-page .care-action .care-icon{font-size:10px!important;line-height:1!important}
+body.home-screen-mode .home-page .care-action b{font-size:6px!important;line-height:1!important}
 body.home-screen-mode .home-page .companion-meta{display:flex;justify-content:flex-start;align-items:center;gap:6px;margin:0 0 6px}
 body.home-screen-mode .home-page .companion-meta h2{font-size:15px;line-height:1.1;margin:0}
 body.home-screen-mode .home-page .companion-meta .pill{padding:4px 7px;font-size:8px}
