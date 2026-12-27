@@ -2050,7 +2050,7 @@ body[data-theme="dark"] .home-page .compact-care .care-action{
    Keep the aura and ornaments aligned with the frame, and place the pet in front. */
 .home-page .pet-stage > .companion-frame-art{
   left:49%!important;
-  top:40%!important;
+  top:37.5%!important;
   z-index:10!important;
 }
 .home-page .pet-stage > .home-frame-aura,
@@ -2077,7 +2077,7 @@ body[data-theme="dark"] .home-page .compact-care .care-action{
 }
 .home-page .pet-stage > .stage-pet{
   left:49.5%!important;
-  top:43%!important;
+  top:37%!important;
   transform:translate(-50%,-50%) scale(1.08)!important;
 }
 
