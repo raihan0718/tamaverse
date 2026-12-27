@@ -5603,3 +5603,35 @@ body.home-screen-mode .home-quick-item b{font-size:8px}
  .wallet-player-copy b{max-width:29px;font-size:7px}
  .wallet-player-copy small{font-size:6px}
 }
+
+/* Wallet row fit fix: keep player identity visible beside both currencies */
+@media(max-width:520px){
+ .topbar{padding:0 8px;gap:4px}
+ .brand{gap:0;flex:0 0 auto}
+ .brand>span:last-child{display:none}
+ .wallet{flex:0 1 auto;min-width:0;max-width:none;gap:3px;padding:4px 5px}
+ .wallet-currency{gap:3px;min-width:0}
+ .wallet-currency-icon{width:23px;height:23px;flex:0 0 23px;border-radius:7px;font-size:14px}
+ .wallet-currency strong{font-size:10px;letter-spacing:-.2px}
+ .wallet .coin-convert-trigger,.wallet .diamond-shop-trigger{width:21px;height:21px;flex:0 0 21px;font-size:15px;border-radius:7px}
+ .wallet-divider{height:20px}
+ .wallet-player{width:52px;max-width:52px;flex:0 0 52px;gap:3px;padding:1px 0 1px 4px}
+ .wallet-player-avatar{width:20px;height:20px;flex:0 0 20px;border-radius:6px}
+ .wallet-player-copy{gap:1px}
+ .wallet-player-copy b{max-width:25px;font-size:7px}
+ .wallet-player-copy small{font-size:5.5px}
+ .theme-toggle{width:34px;height:34px;flex:0 0 34px}
+}
+@media(max-width:370px){
+ .topbar{padding:0 5px;gap:3px}
+ .wallet{gap:2px;padding:3px 4px}
+ .wallet-currency{gap:2px}
+ .wallet-currency-icon{width:20px;height:20px;flex-basis:20px;font-size:12px}
+ .wallet-currency strong{font-size:9px}
+ .wallet .coin-convert-trigger,.wallet .diamond-shop-trigger{width:19px;height:19px;flex-basis:19px;font-size:14px}
+ .wallet-player{width:45px;max-width:45px;flex-basis:45px;gap:2px;padding-left:3px}
+ .wallet-player-avatar{width:18px;height:18px;flex-basis:18px}
+ .wallet-player-copy b{max-width:22px;font-size:6.5px}
+ .wallet-player-copy small{font-size:5px}
+ .theme-toggle{width:31px;height:31px;flex-basis:31px}
+}
