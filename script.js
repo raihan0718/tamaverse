@@ -1566,7 +1566,6 @@ function homePage(){
       <div class="player-xp"><span>${state.player.xp} / ${state.player.level*100} XP</span><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,state.player.xp/(state.player.level*100)*100)}%"></div></div></div></div>
       <button class="icon-button profile-shortcut" data-action="go" data-page="profile" aria-label="Buka profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.5-3.6 3.2-5.6 7.2-5.6s6.7 2 7.2 5.6"></path></svg></button>
     </div>
-    <div class="section-heading universe-heading"><div><div class="eyebrow">YOUR LITTLE UNIVERSE</div><h1 class="page-title">Good day, ${esc(state.player.name)}!</h1></div></div>
     <section class="pet-stage pet-action-${petAnimation} frame-equipped-${state.equippedFrame}" aria-label="Your companion">
       <div class="stage-topline"><span><i></i> YOUR COMPANION</span><b>NO. 01 <em>✦</em></b></div>
       <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -1575,7 +1574,6 @@ function homePage(){
       <span class="home-frame-aura aura-${state.equippedFrame}" aria-hidden="true"></span><div class="home-frame-ornaments aura-${state.equippedFrame}" aria-hidden="true"><i class="aura-ornament aura-ornament-top">✦ · ✧ · ✦</i><i class="aura-ornament aura-ornament-bottom">✧ · ✦ · ✧</i></div><img class="companion-frame-art" src="${accessoryFrameById(state.equippedFrame).src}" alt="" aria-hidden="true">
       <div class="pet-shadow"></div><div class="stage-pet pet-species-${s.id}" style="" aria-hidden="true">${s.id==='sovereign-nexora'?'<canvas id="nexora-animation-canvas" width="800" height="560" aria-label="Nexora animated companion"></canvas>':`<span class="${cleanStagePet?'stage-creature stage-creature-clean':`creature stage-creature element-${s.element.toLowerCase()}`}">${petImage(s.id, 'stage-pet-image')}</span>`}<span class="pet-heart">♥</span></div>
 
-    </section>
     <div class="companion-panel">
         <div class="companion-meta">
           <h2>${esc(p.name)}</h2>
@@ -1597,6 +1595,9 @@ function homePage(){
           </div>
         </div>
       </div>
+
+    </section>
+
 
     <div class="home-quick-menu" aria-label="Quick activities">
       <button class="home-quick-toggle" data-action="home-menu-toggle" aria-label="Tampilkan menu aktivitas" aria-expanded="false"><span>✦</span></button>
