@@ -309,8 +309,12 @@ function updateWallet(){
  document.getElementById('diamondBalance').textContent=state?state.player.diamonds:0;
  const profile=document.getElementById('walletPlayer');
  if(profile&&state?.player){
-  profile.innerHTML='<span class="wallet-player-avatar">'+playerAvatarMarkup(state.player.avatar)+'</span><span class="wallet-player-copy"><b>'+esc(state.player.name)+'</b><small>Lv. '+state.player.level+'</small></span>';
-  profile.setAttribute('aria-label','Profil '+state.player.name+', level '+state.player.level);
+  const xp=Number(state.player.xp)||0;
+  const level=Number(state.player.level)||1;
+  const need=level*100;
+  const progress=Math.max(0,Math.min(100,need?xp/need*100:0));
+  profile.innerHTML='<span class="wallet-player-avatar">'+playerAvatarMarkup(state.player.avatar)+'</span><span class="wallet-player-copy"><b>'+esc(state.player.name)+'</b><small>Lv. '+level+'</small><span class="wallet-player-exp"><i style="width:'+progress+'%"></i></span><em>'+xp+' / '+need+' XP</em></span>';
+  profile.setAttribute('aria-label','Profil '+state.player.name+', level '+level+', '+xp+' dari '+need+' XP');
  }
 }
 function applyTheme(){let dark=false;try{dark=localStorage.getItem('tamaverse_theme')==='dark';}catch(e){}document.body.dataset.theme=dark?'dark':'light';const button=document.querySelector('.theme-toggle');if(button){button.textContent=dark?'☀':'☾';button.setAttribute('aria-label',dark?'Gunakan tema terang':'Gunakan tema gelap');}}
