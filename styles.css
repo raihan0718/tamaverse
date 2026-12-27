@@ -4388,7 +4388,7 @@ body[data-theme="light"] .profile-identity-copy .profile-telegram-id{color:#fff}
   display:block!important;
   position:absolute!important;
   left:48.5%!important;
-  top:46.5%!important;
+  top:37.5%!important;
   width:min(90%,470px)!important;
   aspect-ratio:684/768!important;
   border-radius:46%!important;
@@ -4448,7 +4448,7 @@ body[data-theme="light"] .profile-identity-copy .profile-telegram-id{color:#fff}
   filter:drop-shadow(0 0 10px rgba(255,35,75,.95)) drop-shadow(0 0 22px rgba(210,25,65,.75)) drop-shadow(0 0 30px rgba(235,225,240,.55)) drop-shadow(0 5px 10px #0003)!important;
 }
 .home-page .pet-stage > .home-frame-aura.aura-royal-sovereign{
-  display:block!important;position:absolute!important;left:48.5%!important;top:46.5%!important;
+  display:block!important;position:absolute!important;left:48.5%!important;top:37.5%!important;
   width:min(90%,470px)!important;aspect-ratio:684/768!important;border-radius:46%!important;
   z-index:8!important;pointer-events:none!important;opacity:1!important;
   background:
@@ -4587,7 +4587,7 @@ body[data-theme="light"] .profile-identity-copy .profile-telegram-id{color:#fff}
   display:block!important;
   position:absolute!important;
   left:48.5%!important;
-  top:46.5%!important;
+  top:37.5%!important;
   width:min(90%,470px)!important;
   aspect-ratio:684/768!important;
   transform:translate(-50%,-50%)!important;
@@ -5522,10 +5522,10 @@ body.home-screen-mode .home-page .stage-caption .caption-kicker{font-size:6px;le
 body.home-screen-mode .home-page .stage-caption b{font-size:9px;letter-spacing:1.4px}
 body.home-screen-mode .home-page .stage-caption .caption-line{width:22px;margin-top:2px;opacity:.5}
 body.home-screen-mode .home-page .companion-frame-art{left:48.5%;width:auto;height:64%;max-width:90%;max-height:64%;object-fit:contain;z-index:2;transform:translate(-50%,-50%);pointer-events:none}
-body.home-screen-mode .home-page .pet-stage>.home-frame-aura{z-index:0;pointer-events:none}
-body.home-screen-mode .home-page .pet-stage>.home-frame-ornaments{z-index:3;pointer-events:none}
+body.home-screen-mode .home-page .pet-stage>.home-frame-aura{top:37.5%;z-index:0;pointer-events:none}
+body.home-screen-mode .home-page .pet-stage>.home-frame-ornaments{top:37.5%;z-index:3;pointer-events:none}
 body.home-screen-mode .home-page .pet-stage>.companion-frame-art{z-index:2;pointer-events:none}
-body.home-screen-mode .home-page .pet-stage>.stage-pet{position:absolute;z-index:6;left:48.5%;width:30%;height:19.5%;max-width:30%;max-height:19.5%;overflow:hidden;transform:translate(-50%,-50%)}
+body.home-screen-mode .home-page .pet-stage>.stage-pet{position:absolute;z-index:6;left:48.5%;top:29%!important;width:30%;height:19.5%;max-width:30%;max-height:19.5%;overflow:hidden;transform:translate(-50%,-50%)}
 body.home-screen-mode .home-page .pet-stage>.stage-pet>.stage-creature,
 body.home-screen-mode .home-page .pet-stage>.stage-pet>.stage-creature-clean{display:flex;align-items:center;justify-content:center;width:100%;height:100%;max-width:100%;max-height:100%;overflow:hidden}
 body.home-screen-mode .home-page .pet-stage>.stage-pet img.stage-pet-image{display:block;width:76%;height:76%;max-width:76%;max-height:76%;object-fit:contain;object-position:center}
