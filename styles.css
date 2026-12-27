@@ -5513,7 +5513,7 @@ body.home-screen-mode .home-page .player-card .profile-shortcut{width:28px;heigh
 body.home-screen-mode .home-page .universe-heading{height:42px;min-height:0;margin:0 2px;padding:0;gap:5px;align-items:center;transform:none}
 body.home-screen-mode .home-page .universe-heading .eyebrow{font-size:7px;letter-spacing:1.5px;line-height:1}
 body.home-screen-mode .home-page .universe-heading .page-title{font-size:16px;line-height:1.1;margin:4px 0 0}
-body.home-screen-mode .home-page .pet-stage{grid-row:3;min-height:0;height:100%;max-height:none;width:100%;margin:0;padding:10px;overflow:hidden;position:relative;border-radius:22px}
+body.home-screen-mode .home-page .pet-stage{grid-row:3;align-self:stretch;min-height:0;height:auto;max-height:none;width:100%;margin:0;padding:10px;box-sizing:border-box;overflow:hidden;position:relative;border-radius:22px}
 body.home-screen-mode .home-page .stage-topline{position:relative;z-index:9;display:flex;align-items:center;justify-content:space-between;min-height:20px;padding:5px 5px 0;color:inherit;opacity:.92;font-size:8px;letter-spacing:1.3px;line-height:1}
 body.home-screen-mode .home-page .stage-topline i{width:7px;height:7px;margin-right:5px}
 body.home-screen-mode .home-page .stage-topline b{padding:4px 7px;border:1px solid var(--home-border);border-radius:99px;background:var(--home-surface-soft);color:var(--home-ink);font-size:7px;letter-spacing:.5px}
@@ -5521,7 +5521,7 @@ body.home-screen-mode .home-page .stage-caption{top:12%;z-index:8;gap:2px;opacit
 body.home-screen-mode .home-page .stage-caption .caption-kicker{font-size:6px;letter-spacing:1.7px}
 body.home-screen-mode .home-page .stage-caption b{font-size:9px;letter-spacing:1.4px}
 body.home-screen-mode .home-page .stage-caption .caption-line{width:22px;margin-top:2px;opacity:.5}
-body.home-screen-mode .home-page .companion-frame-art{top:51%;left:48.5%;width:auto;height:74%;max-width:92%;max-height:74%;object-fit:contain;z-index:2;transform:translate(-50%,-50%);pointer-events:none}
+body.home-screen-mode .home-page .companion-frame-art{top:49%;left:48.5%;width:auto;height:64%;max-width:88%;max-height:64%;object-fit:contain;z-index:2;transform:translate(-50%,-50%);pointer-events:none}
 body.home-screen-mode .home-page .pet-stage>.home-frame-aura{z-index:0;pointer-events:none}
 body.home-screen-mode .home-page .pet-stage>.home-frame-ornaments{z-index:3;pointer-events:none}
 body.home-screen-mode .home-page .pet-stage>.companion-frame-art{z-index:2;pointer-events:none}
@@ -5534,7 +5534,7 @@ body.home-screen-mode .home-page .pet-shadow{top:38%;width:70px;height:8px;opaci
 body.home-screen-mode .home-page .orbit{top:34%;opacity:.08}
 body.home-screen-mode .home-page .orbit-two{width:min(65vw,270px);top:34%;opacity:.06}
 body.home-screen-mode .home-page .pet-stage.frame-equipped-royal-sovereign::after{display:none;content:none}
-body.home-screen-mode .home-page .companion-panel{position:relative;grid-row:4;z-index:4;left:auto;right:auto;bottom:auto;width:100%;max-width:none;min-height:0;margin:0;padding:7px 8px;border:1px solid var(--home-border);border-radius:14px;box-sizing:border-box;background:var(--home-surface);box-shadow:0 5px 14px #160d2018;backdrop-filter:blur(8px)}
+body.home-screen-mode .home-page .companion-panel{position:relative;grid-row:4;align-self:start;z-index:4;left:auto;right:auto;top:auto;bottom:auto;width:100%;max-width:none;height:auto;max-height:none;min-height:0;margin:5px 0 0;padding:7px 8px;border:1px solid var(--home-border);border-radius:14px;box-sizing:border-box;background:var(--home-surface);box-shadow:0 5px 14px #160d2018;backdrop-filter:blur(8px)}
 body.home-screen-mode .home-page .companion-meta{display:flex;justify-content:flex-start;align-items:center;gap:3px;margin:0 0 3px}
 body.home-screen-mode .home-page .companion-meta h2{font-size:11px;line-height:1;margin:0}
 body.home-screen-mode .home-page .companion-meta .pill{padding:2px 4px;font-size:6px}
