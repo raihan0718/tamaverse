@@ -304,7 +304,15 @@ function updateCurrencyConversionPreview(){
   input.setCustomValidity(amount<1||amount>Number(input.max)?'Masukkan jumlah diamond yang tersedia.':'');
 }
 window.updateCurrencyConversionPreview=updateCurrencyConversionPreview;
-function updateWallet(){document.getElementById('coinBalance').textContent=state?state.player.coins:0;document.getElementById('diamondBalance').textContent=state?state.player.diamonds:0;}
+function updateWallet(){
+ document.getElementById('coinBalance').textContent=state?state.player.coins:0;
+ document.getElementById('diamondBalance').textContent=state?state.player.diamonds:0;
+ const profile=document.getElementById('walletPlayer');
+ if(profile&&state?.player){
+  profile.innerHTML='<span class="wallet-player-avatar">'+playerAvatarMarkup(state.player.avatar)+'</span><span class="wallet-player-copy"><b>'+esc(state.player.name)+'</b><small>Lv. '+state.player.level+'</small></span>';
+  profile.setAttribute('aria-label','Profil '+state.player.name+', level '+state.player.level);
+ }
+}
 function applyTheme(){let dark=false;try{dark=localStorage.getItem('tamaverse_theme')==='dark';}catch(e){}document.body.dataset.theme=dark?'dark':'light';const button=document.querySelector('.theme-toggle');if(button){button.textContent=dark?'☀':'☾';button.setAttribute('aria-label',dark?'Gunakan tema terang':'Gunakan tema gelap');}}
 function isQuestOwner(){return String(window.Telegram?.WebApp?.initDataUnsafe?.user?.id||'')==='8906658395';}
 function render(){
@@ -1561,11 +1569,6 @@ function homePage(){
   const s=speciesById(p.species),xpPercent=Math.min(100,p.xp/(p.level*40)*100);
   const cleanStagePet=['fluffin','mossling','voltkit','starwhale'].includes(s.id);
   return `<section class="page home-page">
-    <div class="player-card card"><div class="player-avatar">${playerAvatarMarkup(state.player.avatar)}</div>
-      <div class="player-info"><div class="player-name">${esc(state.player.name)}</div><span class="pill">Lv. ${state.player.level}</span>
-      <div class="player-xp"><span>${state.player.xp} / ${state.player.level*100} XP</span><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,state.player.xp/(state.player.level*100)*100)}%"></div></div></div></div>
-      <button class="icon-button profile-shortcut" data-action="go" data-page="profile" aria-label="Buka profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.5-3.6 3.2-5.6 7.2-5.6s6.7 2 7.2 5.6"></path></svg></button>
-    </div>
     <section class="pet-stage pet-action-${petAnimation} frame-equipped-${state.equippedFrame}" aria-label="Your companion">
       <div class="stage-topline"><span><i></i> YOUR COMPANION</span><b>NO. 01 <em>✦</em></b></div>
       <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
