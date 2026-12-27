@@ -5513,7 +5513,7 @@ body.home-screen-mode .home-page .player-card .profile-shortcut{width:28px;heigh
 body.home-screen-mode .home-page .universe-heading{height:42px;min-height:0;margin:0 2px;padding:0;gap:5px;align-items:center;transform:none}
 body.home-screen-mode .home-page .universe-heading .eyebrow{font-size:7px;letter-spacing:1.5px;line-height:1}
 body.home-screen-mode .home-page .universe-heading .page-title{font-size:16px;line-height:1.1;margin:4px 0 0}
-body.home-screen-mode .home-page .pet-stage{grid-row:2;min-height:0;height:auto;max-height:none;width:100%;margin:0;padding:10px;overflow:hidden;position:relative;border-radius:22px}
+body.home-screen-mode .home-page .pet-stage{grid-row:1;min-height:0;height:100%;max-height:none;width:100%;margin:0;padding:10px;overflow:hidden;position:relative;border-radius:22px}
 body.home-screen-mode .home-page .stage-topline{position:relative;z-index:9;display:flex;align-items:center;justify-content:space-between;min-height:20px;padding:5px 5px 0;color:inherit;opacity:.92;font-size:8px;letter-spacing:1.3px;line-height:1}
 body.home-screen-mode .home-page .stage-topline i{width:7px;height:7px;margin-right:5px}
 body.home-screen-mode .home-page .stage-topline b{padding:4px 7px;border:1px solid var(--home-border);border-radius:99px;background:var(--home-surface-soft);color:var(--home-ink);font-size:7px;letter-spacing:.5px}
@@ -5634,4 +5634,30 @@ body.home-screen-mode .home-quick-item b{font-size:8px}
  .wallet-player-copy b{max-width:22px;font-size:6.5px}
  .wallet-player-copy small{font-size:5px}
  .theme-toggle{width:31px;height:31px;flex-basis:31px}
+}
+
+/* Final mobile header arrangement: player profile at the far left */
+body.home-screen-mode .topbar{justify-content:space-between;gap:8px}
+body.home-screen-mode .topbar>.wallet-player{order:0;position:relative;left:auto;top:auto;display:flex;align-items:center;flex:0 0 auto;width:auto;max-width:112px;min-width:0;margin:0;padding:2px 5px 2px 2px;border:0;border-radius:999px;background:transparent;gap:5px}
+body.home-screen-mode .topbar>.brand{order:1;flex:0 0 auto}
+body.home-screen-mode .topbar>.wallet{order:2;flex:0 1 auto;min-width:0;margin-left:auto}
+body.home-screen-mode .topbar>.theme-toggle{order:3;flex:0 0 auto}
+body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:10px}
+body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:66px;font-size:10px}
+body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:8px}
+@media(max-width:520px){
+ body.home-screen-mode .topbar{padding:0 9px;gap:5px}
+ body.home-screen-mode .topbar>.brand{display:none}
+ body.home-screen-mode .topbar>.wallet-player{max-width:66px;gap:3px;padding:1px 2px 1px 0}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:25px;height:25px;flex-basis:25px;border-radius:8px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:35px;font-size:8px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:6px}
+ body.home-screen-mode .topbar>.wallet{margin-left:auto}
+}
+@media(max-width:370px){
+ body.home-screen-mode .topbar{padding:0 6px;gap:3px}
+ body.home-screen-mode .topbar>.wallet-player{max-width:55px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:22px;height:22px;flex-basis:22px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:28px;font-size:7px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:5.5px}
 }
