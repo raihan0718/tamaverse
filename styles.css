@@ -5589,8 +5589,8 @@ body.home-screen-mode .home-quick-item b{font-size:8px}
 @media(prefers-reduced-motion:reduce){body.home-screen-mode .home-page *{animation:none;transition:none}}
 
 /* Compact player identity integrated into the currency wallet row */
-.wallet-player{display:flex;align-items:center;gap:5px;min-width:0;max-width:108px;margin-left:2px;padding:2px 3px 2px 7px;border:0;border-left:1px solid #ffffff20;border-radius:0 999px 999px 0;background:transparent;color:inherit;text-align:left;cursor:pointer}
-.wallet-player-avatar{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;overflow:hidden;border-radius:9px;background:#ffffff16;font-size:14px}
+.wallet-player{display:flex;align-items:center;gap:7px;min-width:0;max-width:132px;margin:0 0 0 8px;padding:3px 7px 3px 3px;border:1px solid var(--home-border);border-radius:14px;background:var(--home-surface-soft);color:inherit;text-align:left;cursor:pointer}
+.wallet-player-avatar{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;overflow:hidden;border-radius:12px;background:#ffffff16;font-size:20px}
 .wallet-player-avatar img{width:100%;height:100%;object-fit:cover}
 .wallet-player-copy{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.05}
 .wallet-player-copy b{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:850}
@@ -5599,18 +5599,18 @@ body.home-screen-mode .home-quick-item b{font-size:8px}
 @media(max-width:520px){
  .topbar{gap:5px}
  .wallet{gap:5px;padding:5px 6px}
- .wallet-player{gap:3px;max-width:66px;margin-left:0;padding:1px 0 1px 5px}
- .wallet-player-avatar{width:23px;height:23px;flex-basis:23px;border-radius:7px}
- .wallet-player-copy b{max-width:34px;font-size:8px}
- .wallet-player-copy small{font-size:6px}
+ .wallet-player{gap:6px;max-width:116px;margin-left:5px;padding:3px 6px 3px 3px}
+ .wallet-player-avatar{width:36px;height:36px;flex-basis:36px;border-radius:10px}
+ .wallet-player-copy b{max-width:68px;font-size:11px}
+ .wallet-player-copy small{font-size:8px}
 }
 @media(max-width:380px){
  .brand>span:last-child{display:none}
  .wallet{gap:4px;padding:4px 5px}
- .wallet-player{max-width:58px}
- .wallet-player-avatar{width:21px;height:21px;flex-basis:21px}
- .wallet-player-copy b{max-width:29px;font-size:7px}
- .wallet-player-copy small{font-size:6px}
+ .wallet-player{max-width:106px}
+ .wallet-player-avatar{width:32px;height:32px;flex-basis:32px}
+ .wallet-player-copy b{max-width:58px;font-size:10px}
+ .wallet-player-copy small{font-size:7px}
 }
 
 /* Wallet row fit fix: keep player identity visible beside both currencies */
@@ -5624,11 +5624,7 @@ body.home-screen-mode .home-quick-item b{font-size:8px}
  .wallet-currency strong{font-size:10px;letter-spacing:-.2px}
  .wallet .coin-convert-trigger,.wallet .diamond-shop-trigger{width:21px;height:21px;flex:0 0 21px;font-size:15px;border-radius:7px}
  .wallet-divider{height:20px}
- .wallet-player{width:52px;max-width:52px;flex:0 0 52px;gap:3px;padding:1px 0 1px 4px}
- .wallet-player-avatar{width:20px;height:20px;flex:0 0 20px;border-radius:6px}
- .wallet-player-copy{gap:1px}
- .wallet-player-copy b{max-width:25px;font-size:7px}
- .wallet-player-copy small{font-size:5.5px}
+ 
  .theme-toggle{width:34px;height:34px;flex:0 0 34px}
 }
 @media(max-width:370px){
@@ -5638,37 +5634,25 @@ body.home-screen-mode .home-quick-item b{font-size:8px}
  .wallet-currency-icon{width:20px;height:20px;flex-basis:20px;font-size:12px}
  .wallet-currency strong{font-size:9px}
  .wallet .coin-convert-trigger,.wallet .diamond-shop-trigger{width:19px;height:19px;flex-basis:19px;font-size:14px}
- .wallet-player{width:45px;max-width:45px;flex-basis:45px;gap:2px;padding-left:3px}
- .wallet-player-avatar{width:18px;height:18px;flex-basis:18px}
- .wallet-player-copy b{max-width:22px;font-size:6.5px}
- .wallet-player-copy small{font-size:5px}
+ 
  .theme-toggle{width:31px;height:31px;flex-basis:31px}
 }
 
-/* Final mobile header arrangement: player profile at the far left */
-body.home-screen-mode .topbar{justify-content:space-between;gap:8px}
-body.home-screen-mode .topbar>.wallet-player{order:0;position:relative;left:auto;top:auto;display:flex;align-items:center;flex:0 0 auto;width:auto;max-width:132px;min-width:0;margin:0 0 0 8px;padding:3px 7px 3px 3px;border:1px solid var(--home-border);border-radius:14px;background:var(--home-surface-soft);gap:7px}
-body.home-screen-mode .topbar>.brand{order:1;flex:0 0 auto}
-body.home-screen-mode .topbar>.wallet{order:2;flex:0 1 auto;min-width:0;margin-left:auto}
-body.home-screen-mode .topbar>.theme-toggle{order:3;flex:0 0 auto}
-body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:12px}
-body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:82px;font-size:12px}
-body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:9px}
+/* Consistent player profile size and placement across every navigation */
+.topbar{justify-content:space-between;gap:8px}
+.topbar>.wallet-player{order:0;position:relative;left:auto;top:auto;display:flex;align-items:center;flex:0 0 auto;width:auto;max-width:132px;min-width:0}
+.topbar>.brand{order:1;flex:0 0 auto}
+.topbar>.wallet{order:2;flex:0 1 auto;min-width:0;margin-left:auto}
+.topbar>.theme-toggle{order:3;flex:0 0 auto}
 @media(max-width:520px){
- body.home-screen-mode .topbar{padding:0 9px;gap:5px}
- body.home-screen-mode .topbar>.brand{display:none}
- body.home-screen-mode .topbar>.wallet-player{max-width:116px;gap:6px;padding:3px 6px 3px 3px;margin-left:5px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:36px;height:36px;flex-basis:36px;border-radius:10px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:68px;font-size:11px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:8px}
- body.home-screen-mode .topbar>.wallet{margin-left:auto}
+ .topbar{padding:0 9px;gap:5px}
+ .topbar>.brand{display:none}
+ .topbar>.wallet-player{max-width:116px;gap:6px;padding:3px 6px 3px 3px;margin-left:5px}
+ .topbar>.wallet{margin-left:auto}
 }
 @media(max-width:370px){
- body.home-screen-mode .topbar{padding:0 6px;gap:3px}
- body.home-screen-mode .topbar>.wallet-player{max-width:106px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:32px;height:32px;flex-basis:32px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:58px;font-size:10px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:7px}
+ .topbar{padding:0 6px;gap:3px}
+ .topbar>.wallet-player{max-width:106px}
 }
 
  .wallet-player-copy .wallet-player-exp{display:block;width:100%;height:4px;margin-top:3px;overflow:hidden;border-radius:99px;background:#ffffff35}
