@@ -4927,7 +4927,7 @@ body.battle-fullscreen .online-battle-page .battle-sprite .battle-face-flip{
 html body .page.home-page .pet-stage > .stage-pet[class*="pet-species-"]{
   position:absolute!important;
   left:48.5%!important;
-  top:40%!important;
+  top:34%!important;
   width:38%!important;
   height:24.76%!important;
   min-width:0!important;
@@ -5642,28 +5642,28 @@ body.home-screen-mode .topbar>.wallet-player{order:0;position:relative;left:auto
 body.home-screen-mode .topbar>.brand{order:1;flex:0 0 auto}
 body.home-screen-mode .topbar>.wallet{order:2;flex:0 1 auto;min-width:0;margin-left:auto}
 body.home-screen-mode .topbar>.theme-toggle{order:3;flex:0 0 auto}
-body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:36px;height:36px;flex:0 0 36px;border-radius:11px}
-body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:78px;font-size:11px}
-body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:8px}
+body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:12px}
+body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:82px;font-size:12px}
+body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:9px}
 @media(max-width:520px){
  body.home-screen-mode .topbar{padding:0 9px;gap:5px}
  body.home-screen-mode .topbar>.brand{display:none}
- body.home-screen-mode .topbar>.wallet-player{max-width:112px;gap:5px;padding:3px 5px 3px 3px;margin-left:5px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:32px;height:32px;flex-basis:32px;border-radius:9px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:62px;font-size:10px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:7px}
+ body.home-screen-mode .topbar>.wallet-player{max-width:116px;gap:6px;padding:3px 6px 3px 3px;margin-left:5px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:36px;height:36px;flex-basis:36px;border-radius:10px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:68px;font-size:11px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:8px}
  body.home-screen-mode .topbar>.wallet{margin-left:auto}
 }
 @media(max-width:370px){
  body.home-screen-mode .topbar{padding:0 6px;gap:3px}
- body.home-screen-mode .topbar>.wallet-player{max-width:94px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:28px;height:28px;flex-basis:28px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:48px;font-size:9px}
- body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:5.5px}
+ body.home-screen-mode .topbar>.wallet-player{max-width:106px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-avatar{width:32px;height:32px;flex-basis:32px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-copy b{max-width:58px;font-size:10px}
+ body.home-screen-mode .topbar>.wallet-player .wallet-player-copy small{font-size:7px}
 }
 
-.wallet-player-copy .wallet-player-exp{display:block;width:100%;height:3px;margin-top:2px;overflow:hidden;border-radius:99px;background:#ffffff35}
+ .wallet-player-copy .wallet-player-exp{display:block;width:100%;height:4px;margin-top:3px;overflow:hidden;border-radius:99px;background:#ffffff35}
 .wallet-player-copy .wallet-player-exp i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c58be9,#f2a6d7)}
-.wallet-player-copy em{display:block;margin-top:1px;font-size:6px;line-height:1;color:var(--home-muted);font-style:normal;white-space:nowrap}
-@media(max-width:520px){.wallet-player-copy .wallet-player-exp{height:3px}.wallet-player-copy em{font-size:5.5px}}
-@media(max-width:370px){.wallet-player-copy .wallet-player-exp{height:2px}.wallet-player-copy em{font-size:5px}}
+.wallet-player-copy em{display:block;margin-top:2px;font-size:7px;line-height:1;color:var(--home-muted);font-style:normal;white-space:nowrap}
+@media(max-width:520px){.wallet-player-copy .wallet-player-exp{height:4px}.wallet-player-copy em{font-size:6.5px}}
+@media(max-width:370px){.wallet-player-copy .wallet-player-exp{height:3px}.wallet-player-copy em{font-size:6px}}
