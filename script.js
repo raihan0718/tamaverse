@@ -1615,7 +1615,6 @@ function homePage(){
         <button class="home-quick-item${hasClaimableDailyQuest()?' has-claimable':''}" data-action="daily-quests" style="--menu-index:1"><span>📜</span><b>Quest</b></button>
         <button class="home-quick-item${hasClaimableDailyReward()?' has-claimable':''}" data-action="daily-reward" style="--menu-index:2"><span>🎁</span><b>Daily Reward</b></button>
         <button class="home-quick-item" data-action="shop" style="--menu-index:3"><span>🛍️</span><b>Store</b></button>
-        <button class="home-quick-item diamond" data-action="claim-diamond-event" style="--menu-index:4"><span>💎</span><b>100 Diamond Event</b></button>
       </div>
     </div>
     
