@@ -1097,6 +1097,8 @@ async function claimDailyReward(){
 }
 function questPreview(){return questDefinitions().filter(q=>state.quests.active.includes(q.id)).slice(0,2).map(questRow).join('');}
 function questDefinitions(){return [{id:'feed',title:'Beri makan pet',target:2,icon:'🍓',reward:35,xp:40,difficulty:'Mudah'},{id:'play',title:'Bermain bersama',target:2,icon:'💖',reward:35,xp:40,difficulty:'Mudah'},{id:'egg',title:'Buka telur',target:1,icon:'🥚',reward:40,xp:45,difficulty:'Normal'},{id:'battle',title:'Selesaikan battle 5x',target:5,icon:'⚔️',reward:50,xp:50,difficulty:'Sulit'},{id:'win',title:'Menangkan battle',target:1,icon:'🏆',reward:60,xp:60,difficulty:'Tantangan'}];}
+function hasClaimableDailyQuest(){return !!(state?.quests&&questDefinitions().some(q=>state.quests.active?.includes(q.id)&&!state.quests.claimed?.includes(q.id)&&(Number(state.quests.progress?.[q.id])||0)>=q.target));}
+function hasClaimableDailyReward(){return (state?.dailyReward?.lastClaimDate||'')!==new Date().toISOString().slice(0,10);}
 function questList(){return questDefinitions().filter(q=>state.quests.active.includes(q.id)).map(questRow).join('');}
 function questRow(q){const progress=state.quests.progress[q.id]||0,done=progress>=q.target,claimed=state.quests.claimed.includes(q.id),rebought=state.quests.rebought.includes(q.id);let action='';if(claimed)action=rebought?'<button class="button daily-quest-claim secondary" disabled>Limit</button>':`<button class="button daily-quest-claim secondary" data-action="rebuy-quest" data-quest="${q.id}">↻ 1 💎</button>`;else action=`<button class="button daily-quest-claim" data-action="claim" data-quest="${q.id}" ${!done?'disabled':''}>${done?'Klaim':'Belum'}</button>`;return `<div class="daily-quest-item"><span class="daily-quest-icon">${q.icon}</span><div class="daily-quest-info"><strong>${q.title}</strong><small>${Math.min(progress,q.target)}/${q.target} · ${q.difficulty} · 🪙 ${q.reward} · ✨ ${q.xp} XP</small><span class="daily-quest-track"><i style="width:${Math.min(100,progress/q.target*100)}%"></i></span></div>${action}</div>`;}
 function startIntro(){
@@ -1607,11 +1609,11 @@ function homePage(){
 
 
     <div class="home-quick-menu" aria-label="Quick activities">
-      <button class="home-quick-toggle" data-action="home-menu-toggle" aria-label="Tampilkan menu aktivitas" aria-expanded="false"><span class="home-menu-lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <button class="home-quick-toggle${hasClaimableDailyQuest()||hasClaimableDailyReward()?' has-claimable':''}" data-action="home-menu-toggle" aria-label="Tampilkan menu aktivitas${hasClaimableDailyQuest()||hasClaimableDailyReward()?', ada hadiah yang bisa diklaim':''}" aria-expanded="false"><span class="home-menu-lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <div class="home-quick-items">
         <button class="home-quick-item" data-action="inventory" style="--menu-index:0"><span>🎒</span><b>Inventory</b></button>
-        <button class="home-quick-item" data-action="daily-quests" style="--menu-index:1"><span>📜</span><b>Quest</b></button>
-        <button class="home-quick-item" data-action="daily-reward" style="--menu-index:2"><span>🎁</span><b>Daily Reward</b></button>
+        <button class="home-quick-item${hasClaimableDailyQuest()?' has-claimable':''}" data-action="daily-quests" style="--menu-index:1"><span>📜</span><b>Quest</b></button>
+        <button class="home-quick-item${hasClaimableDailyReward()?' has-claimable':''}" data-action="daily-reward" style="--menu-index:2"><span>🎁</span><b>Daily Reward</b></button>
         <button class="home-quick-item" data-action="shop" style="--menu-index:3"><span>🛍️</span><b>Store</b></button>
         <button class="home-quick-item diamond" data-action="claim-diamond-event" style="--menu-index:4"><span>💎</span><b>100 Diamond Event</b></button>
       </div>
