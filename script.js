@@ -271,13 +271,16 @@ function randomCrystalSequence(){
  for(let i=values.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]];}
  return values.slice(0,4);
 }
+function randomMirrorTargets(){return Array.from({length:4},()=>Math.floor(Math.random()*4));}
 function storyMinigameKey(){return activeQuestId+':'+questLineIndex;}
 function storyMinigameData(){
  state.mainQuestMinigames=state.mainQuestMinigames||{};
  const key=storyMinigameKey();
- if(!state.mainQuestMinigames[key])state.mainQuestMinigames[key]={progress:0,rotations:[0,0],sequence:randomCrystalSequence(),complete:false};
+ if(!state.mainQuestMinigames[key])state.mainQuestMinigames[key]={progress:0,rotations:[0,0,0,0],targets:randomMirrorTargets(),sequence:randomCrystalSequence(),complete:false};
  const game=state.mainQuestMinigames[key];
  if(!Array.isArray(game.sequence)||game.sequence.length!==4)game.sequence=randomCrystalSequence();
+ if(!Array.isArray(game.rotations)||game.rotations.length!==4)game.rotations=[0,0,0,0];
+ if(!Array.isArray(game.targets)||game.targets.length!==4)game.targets=randomMirrorTargets();
  return game;
 }
 function startStoryMinigamePreview(){
@@ -299,14 +302,21 @@ function openStoryMinigame(){
 function renderStoryMinigame(){
  const forest=activeQuestLocation==='forest',game=storyMinigameData();
  if(forest){
-  const mirrors=game.rotations.map((rotation,index)=>'<button class="story-mirror" data-action="story-mirror-rotate" data-mirror="'+index+'" aria-label="Putar cermin '+(index+1)+'"><span style="transform:rotate('+(rotation*90)+'deg)">◩</span><small>CERMIN '+(index+1)+'</small></button>').join('');
-  showModal('<div class="story-mini-game story-mini-forest"><div class="story-mini-eyebrow">WHISPERING FOREST · ANCIENT SEAL</div><h2 id="modalTitle">Light Reflection</h2><p>Arahkan kedua cermin agar cahaya mengikuti jalur akar dan mencapai segel.</p><div class="forest-light-board"><div class="forest-light-source">✦<small>SUMBER</small></div><div class="forest-beam"></div>'+mirrors+'<div class="forest-light-target">◇<small>SEGEL</small></div></div><div class="story-mini-progress">Cermin 1: '+(game.rotations[0]+1)+'/4 · Cermin 2: '+(game.rotations[1]+1)+'/4</div><button class="button secondary full" data-action="story-minigame-retry">Atur ulang</button></div>');
+  const positions=[18,39,60,81];
+  const mirrors=game.rotations.map((rotation,index)=>'<button class="story-mirror mirror-'+index+'" data-action="story-mirror-rotate" data-mirror="'+index+'" aria-label="Putar cermin '+(index+1)+'"><span style="transform:rotate('+(rotation*45)+'deg)">'+(rotation%2?'╱':'╲')+'</span><small> CERMIN '+(index+1)+'</small></button>').join('');
+  let beams='';
+  for(let i=0;i<5;i++){
+   const active=i===0||game.rotations.slice(0,i).every((v,n)=>v===game.targets[n]);
+   if(active)beams+='<div class="forest-beam beam-'+i+'"></div>';
+  }
+  const solved=game.rotations.every((v,i)=>v===game.targets[i]);
+  showModal('<div class="story-mini-game story-mini-forest"><div class="story-mini-eyebrow">WHISPERING FOREST · ANCIENT SEAL</div><h2 id="modalTitle">Light Reflection</h2><p>Putar keempat cermin untuk memantulkan cahaya sampai ke segel. Cahaya akan menyala saat arah pantulannya tepat.</p><div class="forest-light-board"><div class="forest-light-source">✦<small>SUMBER</small></div>'+beams+mirrors+'<div class="forest-light-target">◇<small>SEGEL</small></div></div><div class="story-mini-progress">'+(solved?'SEAL RESONANCE COMPLETE':'Cermin terselaraskan: '+game.rotations.filter((v,i)=>v===game.targets[i]).length+' / 4')+'</div><button class="button secondary full" data-action="story-minigame-retry">Acak ulang puzzle</button></div>');
   return;
  }
  const symbols=['✦','✧','❖','✺'],sequence=game.sequence,taps=game.progress;
  const hint=storyMinigamePreviewing
   ?'<div class="crystal-sequence-hint is-preview">'+sequence.map(v=>'<span>'+symbols[v]+'</span>').join('')+'</div><div class="story-mini-progress">HAFALKAN POLA · 5 DETIK</div>'
-  :'<div class="crystal-sequence-hint is-hidden" aria-hidden="true">'+sequence.map(()=>'<span>•</span>').join('')+'</div><div class="story-mini-progress">'+(storyMinigamePreviewing?'':'Sekarang ulangi polanya · ')+taps+' / '+sequence.length+'</div>';
+  :'<div class="crystal-sequence-hint is-hidden" aria-hidden="true">'+sequence.map(()=>'<span>•</span>').join('')+'</div><div class="story-mini-progress">Sekarang ulangi polanya · '+taps+' / '+sequence.length+'</div>';
  showModal('<div class="story-mini-game story-mini-starfall"><div class="story-mini-eyebrow">STARFALL VILLAGE · CRYSTAL RESONANCE</div><h2 id="modalTitle">Crystal Resonance</h2><p>'+(storyMinigamePreviewing?'Perhatikan urutan kristal ini dan ingat baik-baik.':'Sekarang sentuh kristal dengan urutan yang tadi kamu lihat.')+'</p>'+hint+'<div class="crystal-pad">'+symbols.map((symbol,i)=>'<button class="crystal-key crystal-key-'+i+'" data-action="story-crystal-tap" data-crystal="'+i+'" '+(storyMinigamePreviewing?'disabled':'')+' aria-label="Kristal '+(i+1)+'">'+symbol+'</button>').join('')+'</div>'+(storyMinigamePreviewing?'':'<button class="button secondary full" data-action="story-minigame-retry">Tampilkan ulang pola</button>')+'</div>');
 }
 function finishStoryMinigame(message){
@@ -322,14 +332,14 @@ function playCrystalSequence(index){
  renderStoryMinigame();
 }
 function rotateForestMirror(index){
- const game=storyMinigameData();if(index<0||index>1)return;
+ const game=storyMinigameData();if(index<0||index>3)return;
  game.rotations[index]=(game.rotations[index]+1)%4;save();
- if(game.rotations[0]===1&&game.rotations[1]===3){finishStoryMinigame('Cahaya berhasil mencapai segel hutan!');return;}
+ if(game.rotations.every((v,i)=>v===game.targets[i])){finishStoryMinigame('Cahaya berhasil dipantulkan ke segel hutan!');return;}
  renderStoryMinigame();
 }
 function resetStoryMinigame(){
- const game=storyMinigameData();game.progress=0;game.rotations=[0,0];
- if(activeQuestLocation==='forest'){save();renderStoryMinigame();return;}
+ const game=storyMinigameData();game.progress=0;game.rotations=[0,0,0,0];
+ if(activeQuestLocation==='forest'){game.targets=randomMirrorTargets();save();renderStoryMinigame();return;}
  game.sequence=randomCrystalSequence();save();startStoryMinigamePreview();
 }
 function showModal(html){document.getElementById('modalCard').innerHTML=html;document.getElementById('modalBackdrop').classList.remove('hidden');}
