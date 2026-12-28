@@ -775,7 +775,7 @@ function questStoryPage(){
  const character=portraitSrc?'<div class="game-intro-character-wrap"><img class="game-intro-character" src="'+esc(portraitSrc)+'" alt="'+esc(tamaDisplayNpcName(line))+'"></div>':'<div class="game-intro-character-wrap"></div>';
  const last=questLineIndex===activeQuestLines.length-1;
  const action=line.action==='battle'?'quest-battle':line.action==='help'?'quest-help':line.action==='event'?'quest-event':last?'quest-finish':'quest-next';
- const label=line.action==='battle'?'Mulai Battle':line.action==='help'?'Selesaikan Tugas':line.action==='event'?'Ikuti Random Event':last?'Selesaikan Main Quest':'Lanjutkan';
+ const label=line.action==='battle'?'Mulai Battle':line.action==='help'?'Selesaikan Tugas':line.action==='event'?'Mainkan Puzzle':last?'Selesaikan Main Quest':'Lanjutkan';
  const scene=tamaWorldLocations.find(item=>item.id===activeQuestLocation)||tamaWorldLocations[0];
  return '<section class="game-intro-scene" style="background-image:url(assets/main-quest/locations/'+esc(scene.image)+')"><div class="game-intro-shade"></div>'+character+'<div class="game-intro-dialogue" style="background-image:url(assets/main-quest/ui/DialogueBox.webp)"><div class="game-intro-name">'+esc(tamaDisplayNpcName(line))+'</div><p>'+esc(line.text)+'</p><button class="game-intro-next" data-action="'+action+'">'+label+' <span>›</span></button><div class="game-intro-counter">'+(questLineIndex+1)+' / '+activeQuestLines.length+'</div></div></section>';
 }
@@ -793,7 +793,7 @@ function advanceQuestLine(){
  tamaRecordNpcIntroduction(activeQuestLines[questLineIndex]);questLineIndex++;saveQuestCheckpoint('in_progress');
  const line=activeQuestLines[questLineIndex],last=questLineIndex===activeQuestLines.length-1;
  const action=line.action==='battle'?'quest-battle':line.action==='help'?'quest-help':line.action==='event'?'quest-event':last?'quest-finish':'quest-next';
- const label=line.action==='battle'?'Mulai Battle':line.action==='help'?'Selesaikan Tugas':line.action==='event'?'Ikuti Random Event':last?'Selesaikan Main Quest':'Lanjutkan';
+ const label=line.action==='battle'?'Mulai Battle':line.action==='help'?'Selesaikan Tugas':line.action==='event'?'Mainkan Puzzle':last?'Selesaikan Main Quest':'Lanjutkan';
  if(!updateVisualNovelLine(line,{action,label,counter:(questLineIndex+1)+' / '+activeQuestLines.length,portrait:line.asset||(line.portrait?'assets/main-quest/npcs/'+line.portrait:'')}))render();
 }
 function completeQuestLine(){
