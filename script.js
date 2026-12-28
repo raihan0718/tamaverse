@@ -271,7 +271,7 @@ function randomCrystalSequence(){
  for(let i=values.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]];}
  return values.slice(0,4);
 }
-function randomMirrorTargets(){return Array.from({length:4},()=>Math.floor(Math.random()*4));}
+function randomMirrorTargets(){const targets=Array.from({length:4},()=>Math.floor(Math.random()*4));if(targets.every(value=>value===0))targets[Math.floor(Math.random()*targets.length)]=1+Math.floor(Math.random()*3);return targets;}
 function storyMinigameKey(){return activeQuestId+':'+questLineIndex;}
 function storyMinigameData(){
  state.mainQuestMinigames=state.mainQuestMinigames||{};
@@ -280,7 +280,9 @@ function storyMinigameData(){
  const game=state.mainQuestMinigames[key];
  if(!Array.isArray(game.sequence)||game.sequence.length!==4)game.sequence=randomCrystalSequence();
  if(!Array.isArray(game.rotations)||game.rotations.length!==4)game.rotations=[0,0,0,0];
- if(!Array.isArray(game.targets)||game.targets.length!==4)game.targets=randomMirrorTargets();
+ if(!Array.isArray(game.targets)||game.targets.length!==4||game.targets.every(value=>value===0))game.targets=randomMirrorTargets();
+ game.rotations=game.rotations.map(value=>Number.isInteger(value)?((value%4)+4)%4:0);
+ game.progress=Math.max(0,Math.min(4,Number.isInteger(game.progress)?game.progress:0));
  return game;
 }
 function startStoryMinigamePreview(){
@@ -290,11 +292,12 @@ function startStoryMinigamePreview(){
  storyMinigamePreviewTimer=setTimeout(()=>{
   storyMinigamePreviewing=false;
   storyMinigamePreviewTimer=null;
-  if(document.getElementById('modalBackdrop')&&!document.getElementById('modalBackdrop').classList.contains('hidden'))renderStoryMinigame();
+  const backdrop=document.getElementById('modalBackdrop');if(backdrop&&!backdrop.classList.contains('hidden')&&document.querySelector('#modalCard .story-mini-starfall'))renderStoryMinigame();
  },5000);
 }
 function openStoryMinigame(){
  const game=storyMinigameData();
+ if(!game.complete&&activeQuestLocation==='forest'&&game.rotations.every((value,index)=>value===game.targets[index])){finishStoryMinigame('Cahaya berhasil dipantulkan ke segel hutan!');return;}
  if(game.complete){showModal('<div class="story-mini-game story-mini-'+(activeQuestLocation==='forest'?'forest':'starfall')+'"><div class="story-mini-eyebrow">MEMORY FRAGMENT</div><h2 id="modalTitle">Puzzle telah diselesaikan</h2><p>Resonansi segel sudah tersimpan.</p><button class="button full" data-action="close-modal">Kembali ke cerita</button></div>');return;}
  if(!activeQuestLocation||activeQuestLocation!=='forest')startStoryMinigamePreview();
  else renderStoryMinigame();
@@ -324,15 +327,17 @@ function finishStoryMinigame(message){
  const game=storyMinigameData();game.complete=true;save();closeModal();showToast(message);advanceQuestLine();
 }
 function playCrystalSequence(index){
- if(storyMinigamePreviewing)return;
+ if(storyMinigamePreviewing||!Number.isInteger(index)||index<0||index>3)return;
  const game=storyMinigameData(),sequence=game.sequence;
+ if(game.progress>=sequence.length)game.progress=0;
  if(index!==sequence[game.progress]){game.progress=0;save();renderStoryMinigame();showToast('Belum tepat. Coba ingat kembali polanya.');return;}
  game.progress++;save();
  if(game.progress>=sequence.length){finishStoryMinigame('Crystal Resonance berhasil! Memory Fragment terselaraskan.');return;}
  renderStoryMinigame();
 }
 function rotateForestMirror(index){
- const game=storyMinigameData();if(index<0||index>3)return;
+ if(!Number.isInteger(index)||index<0||index>3)return;
+ const game=storyMinigameData();
  game.rotations[index]=(game.rotations[index]+1)%4;save();
  if(game.rotations.every((v,i)=>v===game.targets[i])){finishStoryMinigame('Cahaya berhasil dipantulkan ke segel hutan!');return;}
  renderStoryMinigame();
