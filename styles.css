@@ -1901,26 +1901,17 @@ body[data-theme="dark"] .home-page .compact-care .care-action{
 .home-page .home-frame-aura.aura-celestial{opacity:1;background:conic-gradient(from 0deg,rgba(255,120,160,.48),rgba(255,218,112,.44),rgba(115,224,194,.44),rgba(112,174,255,.48),rgba(193,132,255,.5),rgba(255,120,160,.48))}
 /* Celestial Glacier Limited: Home stage aura and frame glow */
 
-/* X-Mas Limited signature ribbon — shown only with the limited frame equipped */
-.home-page .home-limited-ribbon{
-  position:absolute;z-index:8;top:clamp(48px,8%,72px);left:50%;transform:translateX(-50%);
-  display:flex;align-items:center;gap:9px;padding:7px 15px 7px 12px;
-  min-width:148px;justify-content:center;border:1px solid rgba(205,241,255,.82);
-  border-radius:999px;background:linear-gradient(110deg,rgba(18,43,76,.94),rgba(47,105,145,.9) 48%,rgba(31,57,103,.95));
-  box-shadow:0 0 0 2px rgba(135,216,255,.13),0 0 18px rgba(100,202,255,.42),inset 0 1px 0 rgba(255,255,255,.34);
-  color:#f2fbff;text-align:center;pointer-events:none;animation:xmasRibbonFloat 3.4s ease-in-out infinite;
+/* Compact X-Mas Limited badge beside the companion name */
+.home-page .companion-meta h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.home-page .companion-meta h2 .xmas-limited-tag{
+  display:inline-flex;align-items:center;gap:5px;flex:none;
+  padding:5px 8px;border:1px solid rgba(150,218,244,.78);border-radius:999px;
+  background:linear-gradient(110deg,#183b59,#326d8d 52%,#263f70);
+  color:#eafaff;font:900 7px/1 'Space Grotesk',sans-serif;letter-spacing:1.15px;
+  box-shadow:0 0 0 2px rgba(130,211,244,.12),0 0 11px rgba(100,202,255,.3),inset 0 1px 0 #ffffff45;
+  white-space:nowrap;vertical-align:middle
 }
-.home-page .home-limited-ribbon::before,.home-page .home-limited-ribbon::after{
-  content:"";position:absolute;top:50%;width:15px;height:1px;background:linear-gradient(90deg,transparent,#dff8ff);opacity:.9
-}
-.home-page .home-limited-ribbon::before{right:100%}
-.home-page .home-limited-ribbon::after{left:100%;transform:rotate(180deg)}
-.home-page .home-limited-ribbon .limited-ribbon-snow{font-size:17px;color:#c8f0ff;text-shadow:0 0 9px #7bdcff}
-.home-page .home-limited-ribbon .limited-ribbon-copy{display:grid;gap:1px;line-height:1}
-.home-page .home-limited-ribbon .limited-ribbon-copy b{font-size:11px;letter-spacing:2.8px;font-weight:900}
-.home-page .home-limited-ribbon .limited-ribbon-copy small{font-size:7px;letter-spacing:2px;color:#bfeaff;font-weight:800}
-.home-page .home-limited-ribbon .limited-ribbon-star{font-size:16px;color:#fff;text-shadow:0 0 8px #8ce1ff}
-@keyframes xmasRibbonFloat{0%,100%{margin-top:0;filter:brightness(1)}50%{margin-top:-3px;filter:brightness(1.16)}}
+.home-page .companion-meta h2 .xmas-limited-tag i{font-style:normal;font-size:10px;color:#c8f0ff;text-shadow:0 0 7px #7bdcff}
 @media(prefers-reduced-motion:reduce){.home-page .home-limited-ribbon{animation:none}}
 .home-page .home-frame-aura.aura-christmas-limited{
   opacity:1;
