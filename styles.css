@@ -5100,7 +5100,7 @@ body.game-intro-mode .app-shell{width:100%;max-width:none;min-height:100dvh;heig
 .game-intro-next{position:absolute;right:7%;bottom:8%;padding:5px 9px;border:0;border-radius:14px;background:#a94e91;color:#fff;font-size:clamp(9px,2vw,12px);font-weight:850;box-shadow:0 2px 7px #74345b44;z-index:3;transition:none;animation:none}
 .game-intro-next span{font-size:14px;margin-left:5px}
 .game-intro-counter{position:absolute;left:10%;bottom:8%;font-size:9px;font-weight:800;color:#805c91;z-index:3;transition:none;animation:none}
-.game-intro-dialogue .game-intro-name{position:absolute;display:block;z-index:4;top:19% !important;left:15%;width:42%;height:auto;min-height:18px;margin:0;overflow:visible;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(11px,2.7vw,16px);line-height:1.15;font-weight:900;letter-spacing:.2px;color:#49334f;text-shadow:0 1px 0 #fff,0 0 4px #fff;pointer-events:none;}
+.game-intro-dialogue .game-intro-name{position:absolute;display:block;z-index:4;top:20% !important;left:15%;width:42%;height:auto;min-height:18px;margin:0;overflow:visible;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(11px,2.7vw,16px);line-height:1.15;font-weight:900;letter-spacing:.2px;color:#49334f;text-shadow:0 1px 0 #fff,0 0 4px #fff;pointer-events:none;}
 @media(max-width:420px){
   body.game-intro-mode .game-intro-dialogue{left:2%;right:2%;width:96%;bottom:calc(4% + env(safe-area-inset-bottom));aspect-ratio:2.65 / 1}
   body.game-intro-mode .game-intro-dialogue p{left:11%;right:16%;top:27%;bottom:18%;font-size:12px;line-height:1.22;align-items:center;overflow:hidden}
