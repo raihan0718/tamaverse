@@ -5100,7 +5100,7 @@ body.game-intro-mode .app-shell{width:100%;max-width:none;min-height:100dvh;heig
 .game-intro-next{position:absolute;right:7%;bottom:8%;padding:5px 9px;border:0;border-radius:14px;background:#a94e91;color:#fff;font-size:clamp(9px,2vw,12px);font-weight:850;box-shadow:0 2px 7px #74345b44;z-index:3;transition:none;animation:none}
 .game-intro-next span{font-size:14px;margin-left:5px}
 .game-intro-counter{position:absolute;left:10%;bottom:8%;font-size:9px;font-weight:800;color:#805c91;z-index:3;transition:none;animation:none}
-.game-intro-name{position:absolute;left:11%;top:10.5%;width:32%;max-width:36%;height:20%;min-width:0;padding:0 4px;display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:transparent;box-shadow:none;color:#9b548e;font-size:clamp(11px,2.8vw,17px);line-height:1;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:none;animation:none}
+.game-intro-name{position:absolute;left:11%;top:13%;width:32%;max-width:36%;height:20%;min-width:0;padding:0 4px;display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:transparent;box-shadow:none;color:#9b548e;font-size:clamp(11px,2.8vw,17px);line-height:1;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:none;animation:none}
 @media(max-width:420px){
   body.game-intro-mode .game-intro-dialogue{left:2%;right:2%;width:96%;bottom:calc(4% + env(safe-area-inset-bottom));aspect-ratio:2.65 / 1}
   body.game-intro-mode .game-intro-dialogue p{left:11%;right:16%;top:27%;bottom:18%;font-size:12px;line-height:1.22;align-items:center;overflow:hidden}
@@ -5752,3 +5752,12 @@ body.home-screen-mode .home-quick-item b{font-size:8px}
 .story-mirror small{display:block;font-size:7px;letter-spacing:.7px;margin-top:5px}
 .story-mini-forest .button{margin-top:2px}
 @media(max-width:390px){.crystal-key{border-radius:18px}.forest-light-board{min-height:190px}.story-mirror{width:56px}.story-mirror:nth-of-type(1){left:29%}.story-mirror:nth-of-type(2){right:29%}}
+
+/* Story crystal memory preview */
+.crystal-sequence-hint.is-preview span{animation:crystal-memory-pulse .75s ease-in-out infinite alternate}
+.crystal-sequence-hint.is-preview span:nth-child(2){animation-delay:.12s}
+.crystal-sequence-hint.is-preview span:nth-child(3){animation-delay:.24s}
+.crystal-sequence-hint.is-preview span:nth-child(4){animation-delay:.36s}
+.crystal-sequence-hint.is-hidden{visibility:hidden}
+.crystal-key:disabled{opacity:.58;filter:saturate(.65);cursor:default}
+@keyframes crystal-memory-pulse{from{transform:translateY(0) scale(.96);filter:drop-shadow(0 0 2px rgba(160,220,255,.25))}to{transform:translateY(-3px) scale(1.08);filter:drop-shadow(0 0 9px rgba(160,220,255,.9))}}
