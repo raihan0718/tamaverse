@@ -305,7 +305,6 @@ function openStoryMinigame(){
 function renderStoryMinigame(){
  const forest=activeQuestLocation==='forest',game=storyMinigameData();
  if(forest){
-  const positions=[18,39,60,81];
   const mirrors=game.rotations.map((rotation,index)=>'<button class="story-mirror mirror-'+index+'" data-action="story-mirror-rotate" data-mirror="'+index+'" aria-label="Putar cermin '+(index+1)+'"><span style="transform:rotate('+(rotation*45)+'deg)">'+(rotation%2?'╱':'╲')+'</span><small> CERMIN '+(index+1)+'</small></button>').join('');
   let beams='';
   for(let i=0;i<5;i++){
