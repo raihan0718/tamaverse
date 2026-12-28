@@ -5745,14 +5745,14 @@ body.home-screen-mode .home-quick-item b{font-size:8px}
 .forest-light-source,.forest-light-target{position:absolute;top:94px;font-size:32px;color:#d8ffad;text-shadow:0 0 16px #a8ff75;z-index:3}
 .forest-light-source{left:5%}.forest-light-target{right:5%;color:#f4e7a4}
 .forest-light-source small,.forest-light-target small{display:block;font-size:8px;letter-spacing:1px;color:#c4d8b7;text-shadow:none}
-.forest-beam{position:absolute;top:116px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#caff9c 20%,#fff8c2 50%,#caff9c 80%,transparent);box-shadow:0 0 9px 3px #baff91,0 0 19px #e8ffae;animation:forest-ray-flow .9s linear infinite;z-index:1}
+.forest-beam{position:absolute;top:116px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#caff9c 20%,#fff8c2 50%,#caff9c 80%,transparent);background-size:220% 100%;box-shadow:0 0 9px 3px #baff91,0 0 19px #e8ffae;animation:forest-ray-flow .9s linear infinite;z-index:1}.forest-beam:after{content:'';position:absolute;top:50%;left:-5px;width:9px;height:9px;border-radius:50%;transform:translateY(-50%);background:#fff;box-shadow:0 0 7px 3px #eaffc4,0 0 15px 5px #baff91;animation:forest-light-travel 1.25s linear infinite}
 .forest-beam.beam-0{left:12%;width:7%}.forest-beam.beam-1{left:25%;width:14%}.forest-beam.beam-2{left:46%;width:14%}.forest-beam.beam-3{left:67%;width:14%}.forest-beam.beam-4{left:88%;width:7%}
 .story-mirror{position:absolute;top:77px;left:var(--mirror-x);transform:translateX(-50%);width:48px;height:88px;border:1px solid #b7d9a6a8;border-radius:14px;background:linear-gradient(145deg,#a8e7c977,#243f359e);color:#e8ffdb;cursor:pointer;touch-action:manipulation;z-index:2;box-shadow:inset 0 0 12px #c7ff9a22,0 0 10px #9eff8a22}
 .story-mirror.mirror-0{--mirror-x:18%}.story-mirror.mirror-1{--mirror-x:39%}.story-mirror.mirror-2{--mirror-x:60%}.story-mirror.mirror-3{--mirror-x:81%}
 .story-mirror span{display:block;font-size:31px;transition:transform .22s ease;text-shadow:0 0 12px #c7ff9a}
 .story-mirror small{display:block;font-size:7px;letter-spacing:.5px;margin-top:7px}
 .story-mini-forest .button{margin-top:2px}
-@keyframes forest-ray-flow{from{filter:brightness(.85);opacity:.72}50%{filter:brightness(1.55);opacity:1}to{filter:brightness(.85);opacity:.72}}
+@keyframes forest-ray-flow{from{filter:brightness(.85);opacity:.72;background-position:0 0}50%{filter:brightness(1.55);opacity:1}to{filter:brightness(.85);opacity:.72;background-position:220% 0}}@keyframes forest-light-travel{from{left:-5px;opacity:0}12%{opacity:1}88%{opacity:1}to{left:calc(100% - 4px);opacity:0}}
 @media(max-width:390px){.forest-light-board{min-height:210px}.story-mirror{width:42px;height:82px}.forest-beam{top:112px}}
 /* Story crystal memory preview */
 .crystal-sequence-hint.is-preview span{animation:crystal-memory-pulse .75s ease-in-out infinite alternate}
