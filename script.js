@@ -264,17 +264,37 @@ function clearIntroSequence(){
   introSequenceTimers.forEach(timer=>clearTimeout(timer));
   introSequenceTimers=[];
 }
+let storyMinigamePreviewTimer=null;
+let storyMinigamePreviewing=false;
+function randomCrystalSequence(){
+ const values=[0,1,2,3,0,1,2,3];
+ for(let i=values.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]];}
+ return values.slice(0,4);
+}
 function storyMinigameKey(){return activeQuestId+':'+questLineIndex;}
 function storyMinigameData(){
  state.mainQuestMinigames=state.mainQuestMinigames||{};
  const key=storyMinigameKey();
- if(!state.mainQuestMinigames[key])state.mainQuestMinigames[key]={progress:0,rotations:[0,0],complete:false};
- return state.mainQuestMinigames[key];
+ if(!state.mainQuestMinigames[key])state.mainQuestMinigames[key]={progress:0,rotations:[0,0],sequence:randomCrystalSequence(),complete:false};
+ const game=state.mainQuestMinigames[key];
+ if(!Array.isArray(game.sequence)||game.sequence.length!==4)game.sequence=randomCrystalSequence();
+ return game;
+}
+function startStoryMinigamePreview(){
+ clearTimeout(storyMinigamePreviewTimer);
+ storyMinigamePreviewing=true;
+ renderStoryMinigame();
+ storyMinigamePreviewTimer=setTimeout(()=>{
+  storyMinigamePreviewing=false;
+  storyMinigamePreviewTimer=null;
+  if(document.getElementById('modalBackdrop')&&!document.getElementById('modalBackdrop').classList.contains('hidden'))renderStoryMinigame();
+ },5000);
 }
 function openStoryMinigame(){
  const game=storyMinigameData();
  if(game.complete){showModal('<div class="story-mini-game story-mini-'+(activeQuestLocation==='forest'?'forest':'starfall')+'"><div class="story-mini-eyebrow">MEMORY FRAGMENT</div><h2 id="modalTitle">Puzzle telah diselesaikan</h2><p>Resonansi segel sudah tersimpan.</p><button class="button full" data-action="close-modal">Kembali ke cerita</button></div>');return;}
- renderStoryMinigame();
+ if(!activeQuestLocation||activeQuestLocation!=='forest')startStoryMinigamePreview();
+ else renderStoryMinigame();
 }
 function renderStoryMinigame(){
  const forest=activeQuestLocation==='forest',game=storyMinigameData();
@@ -283,16 +303,20 @@ function renderStoryMinigame(){
   showModal('<div class="story-mini-game story-mini-forest"><div class="story-mini-eyebrow">WHISPERING FOREST · ANCIENT SEAL</div><h2 id="modalTitle">Light Reflection</h2><p>Arahkan kedua cermin agar cahaya mengikuti jalur akar dan mencapai segel.</p><div class="forest-light-board"><div class="forest-light-source">✦<small>SUMBER</small></div><div class="forest-beam"></div>'+mirrors+'<div class="forest-light-target">◇<small>SEGEL</small></div></div><div class="story-mini-progress">Cermin 1: '+(game.rotations[0]+1)+'/4 · Cermin 2: '+(game.rotations[1]+1)+'/4</div><button class="button secondary full" data-action="story-minigame-retry">Atur ulang</button></div>');
   return;
  }
- const symbols=['✦','✧','❖','✺'],sequence=[0,2,1,0];
- const taps=game.progress;
- showModal('<div class="story-mini-game story-mini-starfall"><div class="story-mini-eyebrow">STARFALL VILLAGE · CRYSTAL RESONANCE</div><h2 id="modalTitle">Crystal Resonance</h2><p>Amati urutan denyut kristal, lalu sentuh kristal dengan urutan yang sama.</p><div class="crystal-sequence-hint">'+sequence.map((v,i)=>'<span class="'+(i<taps?'is-read':'')+'">'+symbols[v]+'</span>').join('')+'</div><div class="crystal-pad">'+symbols.map((symbol,i)=>'<button class="crystal-key crystal-key-'+i+'" data-action="story-crystal-tap" data-crystal="'+i+'" aria-label="Kristal '+(i+1)+'">'+symbol+'</button>').join('')+'</div><div class="story-mini-progress">Resonansi '+taps+' / '+sequence.length+'</div><button class="button secondary full" data-action="story-minigame-retry">Ulangi pola</button></div>');
+ const symbols=['✦','✧','❖','✺'],sequence=game.sequence,taps=game.progress;
+ const hint=storyMinigamePreviewing
+  ?'<div class="crystal-sequence-hint is-preview">'+sequence.map(v=>'<span>'+symbols[v]+'</span>').join('')+'</div><div class="story-mini-progress">HAFALKAN POLA · 5 DETIK</div>'
+  :'<div class="crystal-sequence-hint is-hidden" aria-hidden="true">'+sequence.map(()=>'<span>•</span>').join('')+'</div><div class="story-mini-progress">'+(storyMinigamePreviewing?'':'Sekarang ulangi polanya · ')+taps+' / '+sequence.length+'</div>';
+ showModal('<div class="story-mini-game story-mini-starfall"><div class="story-mini-eyebrow">STARFALL VILLAGE · CRYSTAL RESONANCE</div><h2 id="modalTitle">Crystal Resonance</h2><p>'+(storyMinigamePreviewing?'Perhatikan urutan kristal ini dan ingat baik-baik.':'Sekarang sentuh kristal dengan urutan yang tadi kamu lihat.')+'</p>'+hint+'<div class="crystal-pad">'+symbols.map((symbol,i)=>'<button class="crystal-key crystal-key-'+i+'" data-action="story-crystal-tap" data-crystal="'+i+'" '+(storyMinigamePreviewing?'disabled':'')+' aria-label="Kristal '+(i+1)+'">'+symbol+'</button>').join('')+'</div>'+(storyMinigamePreviewing?'':'<button class="button secondary full" data-action="story-minigame-retry">Tampilkan ulang pola</button>')+'</div>');
 }
 function finishStoryMinigame(message){
+ clearTimeout(storyMinigamePreviewTimer);storyMinigamePreviewTimer=null;storyMinigamePreviewing=false;
  const game=storyMinigameData();game.complete=true;save();closeModal();showToast(message);advanceQuestLine();
 }
 function playCrystalSequence(index){
- const game=storyMinigameData(),sequence=[0,2,1,0];
- if(index!==sequence[game.progress]){game.progress=0;save();renderStoryMinigame();showToast('Resonansi belum tepat. Coba lagi dari awal.');return;}
+ if(storyMinigamePreviewing)return;
+ const game=storyMinigameData(),sequence=game.sequence;
+ if(index!==sequence[game.progress]){game.progress=0;save();renderStoryMinigame();showToast('Belum tepat. Coba ingat kembali polanya.');return;}
  game.progress++;save();
  if(game.progress>=sequence.length){finishStoryMinigame('Crystal Resonance berhasil! Memory Fragment terselaraskan.');return;}
  renderStoryMinigame();
@@ -304,10 +328,12 @@ function rotateForestMirror(index){
  renderStoryMinigame();
 }
 function resetStoryMinigame(){
- const game=storyMinigameData();game.progress=0;game.rotations=[0,0];save();renderStoryMinigame();
+ const game=storyMinigameData();game.progress=0;game.rotations=[0,0];
+ if(activeQuestLocation==='forest'){save();renderStoryMinigame();return;}
+ game.sequence=randomCrystalSequence();save();startStoryMinigamePreview();
 }
 function showModal(html){document.getElementById('modalCard').innerHTML=html;document.getElementById('modalBackdrop').classList.remove('hidden');}
-function closeModal(){if(state?.questStoryActive&&activeQuestId&&state.mainQuestProgress?.[activeQuestId]==='in_progress')saveQuestCheckpoint('in_progress');clearIntroSequence();document.getElementById('modalBackdrop').classList.add('hidden');}
+function closeModal(){clearTimeout(storyMinigamePreviewTimer);storyMinigamePreviewTimer=null;storyMinigamePreviewing=false;if(state?.questStoryActive&&activeQuestId&&state.mainQuestProgress?.[activeQuestId]==='in_progress')saveQuestCheckpoint('in_progress');clearIntroSequence();document.getElementById('modalBackdrop').classList.add('hidden');}
 window.showTopupSuccessModal = function(diamonds){
   const amount = Math.max(0, Math.floor(Number(diamonds) || 0));
   showModal(`
