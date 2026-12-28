@@ -1578,7 +1578,6 @@ function homePage(){
   return `<section class="page home-page">
     <section class="pet-stage pet-action-${petAnimation} frame-equipped-${state.equippedFrame}" aria-label="Your companion">
       <div class="stage-topline"><span><i></i> YOUR COMPANION</span><b>NO. 01 <em>✦</em></b></div>
-      ${state.equippedFrame==='christmas-limited'?'<div class="home-limited-ribbon" aria-label="X-Mas Limited frame equipped"><span class="limited-ribbon-snow">❄</span><span class="limited-ribbon-copy"><b>X-MAS</b><small>LIMITED EDITION</small></span><span class="limited-ribbon-star">✧</span></div>':''}
       <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
       <span class="stage-spark spark-one">✦</span><span class="stage-spark spark-two">✧</span><span class="stage-spark spark-three">✦</span>
       <div class="stage-caption"><span class="caption-kicker">A LITTLE FRIEND FROM</span><b>THE TAMAVERSE</b><span class="caption-line"></span></div>
@@ -1587,7 +1586,7 @@ function homePage(){
 
     <div class="companion-panel">
         <div class="companion-meta">
-          <h2>${esc(p.name)}</h2>
+          <h2>${esc(p.name)}${state.equippedFrame==='christmas-limited'?'<span class="xmas-limited-tag"><i>❄</i> X-MAS LIMITED</span>':''}</h2>
           <span class="pill">LV. ${p.level}</span>${s.exclusive?'<span class="exclusive-label">FOUNDER EXCLUSIVE</span>':''}
         </div>
         <div class="companion-xp"><span>EXP</span><b>${p.xp} / ${p.level*40}</b></div>
