@@ -159,6 +159,7 @@ const accessoryFrames = [
   {id:'rare',name:'Sunny Amber',rarity:'Rare',src:'assets/ui/Rare-SunnyAmber.webp'},
   {id:'legendary',name:'Royal Violet',rarity:'Legendary',src:'assets/ui/Legendary-RoyalViolet.webp'},
   {id:'celestial',name:'Divine Princesses',rarity:'Celestial',src:'assets/ui/Celestial-DivinePrinceses.webp'},
+  {id:'christmas-limited',name:'Celestial Glacier Limited',rarity:'Limited',src:'assets/ui/Christmast.webp'},
   {id:'royal-sovereign',name:'Royal Sovereign',rarity:'Sovereign',src:'assets/ui/Exclusive-RoyalSoverign.webp',exclusive:'Founder'}
 ];
 function accessoryFrameById(id){return accessoryFrames.find(frame=>frame.id===id)||accessoryFrames[0];}
