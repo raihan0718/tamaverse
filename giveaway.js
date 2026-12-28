@@ -5,8 +5,8 @@
   const isAdmin = () => String(window.TAMAVERSE_TELEGRAM_ID || window.Telegram?.WebApp?.initDataUnsafe?.user?.id || '') === ADMIN_TELEGRAM_ID;
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const format = value => Number(value || 0).toLocaleString('id-ID');
-  const itemNames = {food:'Apple',energy:'Energy Potion',snack:'Health Potion',training:'Training Manual',rename_card:'Rename Card',rename_pet_card:'Rename Pet Card',frame_legendary:'Royal Frame',frame_celestial:'Celestial Frame'};
-  const itemOptions = '<option value="food">Apple</option><option value="energy">Energy Potion</option><option value="snack">Health Potion</option><option value="training">Training Manual</option><option value="rename_card">Rename Card</option><option value="rename_pet_card">Rename Pet Card</option><option value="frame_legendary">Royal Frame</option><option value="frame_celestial">Celestial Frame</option>';
+  const itemNames = {food:'Apple',energy:'Energy Potion',snack:'Health Potion',training:'Training Manual',rename_card:'Rename Card',rename_pet_card:'Rename Pet Card',frame_legendary:'Royal Frame',frame_celestial:'Celestial Frame',frame_christmas_limited:'Celestial Glacier Limited'};
+  const itemOptions = '<option value="food">Apple</option><option value="energy">Energy Potion</option><option value="snack">Health Potion</option><option value="training">Training Manual</option><option value="rename_card">Rename Card</option><option value="rename_pet_card">Rename Pet Card</option><option value="frame_legendary">Royal Frame</option><option value="frame_celestial">Celestial Frame</option><option value="frame_christmas_limited">Celestial Glacier Limited</option>';
   const dbCall = async (name,args={}) => {
     if (!db() || !window.TAMAVERSE_USER_ID || typeof window.ensureTamaverseAuth !== 'function') throw new Error('Akun Telegram belum siap. Muat ulang Tamaverse dari Telegram.');
     await window.ensureTamaverseAuth();
@@ -65,7 +65,7 @@
       const quantity=Number(row.querySelector('.giveaway-reward-quantity').value);
       const itemKey=type==='item'?row.querySelector('.giveaway-item-key').value:null;
       if(!Number.isSafeInteger(quantity)||quantity<1||quantity>(type==='diamonds'?100000:10000))throw new Error('Jumlah hadiah tidak valid.');
-      if((itemKey==='frame_legendary'||itemKey==='frame_celestial')&&quantity!==1)throw new Error('Frame hanya bisa diberikan 1 per pemenang.');
+      if((itemKey==='frame_legendary'||itemKey==='frame_celestial'||itemKey==='frame_christmas_limited')&&quantity!==1)throw new Error('Frame hanya bisa diberikan 1 per pemenang.');
       return type==='diamonds'?{reward_type:'diamonds',quantity}:{reward_type:'item',item_key:itemKey,quantity};
     });
   }
@@ -175,9 +175,9 @@
     if(event.target.classList.contains('giveaway-reward-type')){
       const isItem=event.target.value==='item';row.querySelector('[data-reward-item-fields]').hidden=!isItem;
       quantity.max=isItem?'10000':'100000';quantity.value=isItem?'1':'10';
-      if(isItem){const key=row.querySelector('.giveaway-item-key').value;const frame=key==='frame_legendary'||key==='frame_celestial';quantity.max=frame?'1':'10000';if(frame)quantity.value='1';}
+      if(isItem){const key=row.querySelector('.giveaway-item-key').value;const frame=key==='frame_legendary'||key==='frame_celestial'||key==='frame_christmas_limited';quantity.max=frame?'1':'10000';if(frame)quantity.value='1';}
     }else if(event.target.classList.contains('giveaway-item-key')){
-      const key=event.target.value,frame=key==='frame_legendary'||key==='frame_celestial';quantity.max=frame?'1':'10000';if(frame)quantity.value='1';
+      const key=event.target.value,frame=key==='frame_legendary'||key==='frame_celestial'||key==='frame_christmas_limited';quantity.max=frame?'1':'10000';if(frame)quantity.value='1';
     }
   });
   document.addEventListener('submit',async event=>{
